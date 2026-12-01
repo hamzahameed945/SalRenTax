@@ -1,12 +1,1 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "salrentax",
-  "main": "src/worker.ts",
-  "compatibility_date": "2025-09-01",
-  "workers_dev": false,
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": true
-  }
-}
+{"$schema":"node_modules/wrangler/config-schema.json","assets":{"binding":"ASSETS","directory":"./dist","run_worker_first":true},"compatibility_date":"2025-09-01","kv_namespaces":[{"binding":"LITTLE_MAKERS_DATA","id":"7243409a5ab742b097a3341696f10827"}],"main":"src/worker.ts","name":"salrentax","workers_dev":false}

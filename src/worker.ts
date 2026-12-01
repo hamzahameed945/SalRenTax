@@ -2,7 +2,7 @@
  * Cloudflare Worker entry point for the Little Makers static site.
  *
  * The site is a static build served from ./dist via Workers Static
- * Assets. This tiny Worker sits in front of the assets and enforces one
+ * Assets. This Worker sits in front of the assets and enforces one
  * rule: only the real domain is ever allowed to serve the site. Every other
  * hostname the Worker can be reached on — the production *.workers.dev URL,
  * the wildcard preview *.workers.dev URL, or any other host that ends up
@@ -18,28 +18,254 @@
  * `run_worker_first` must stay enabled in wrangler.jsonc for this file to
  * run on every request (see the "assets" block there) — without it, static
  * assets would be served directly and this check would be skipped.
+ *
+ * Admin data API (/api/*) — Cloudflare KV storage for the admin panel:
+ *
+ *   GET  /api/data     full dataset { articles, pins, categories }
+ *   GET  /api/articles just the articles array
+ *   GET  /api/pins     just the pins array
+ *   POST /api/data     replace the full dataset
+ *   POST /api/articles replace the articles array
+ *   POST /api/pins     replace the pins array
+ *
+ * Data lives in the LITTLE_MAKERS_DATA KV namespace under key "lm-data-v1".
+ * If KV is empty, reads fall back to the seed in ../data/seed.json (the 59
+ * planned articles, 10 pins and 5 categories) and the seed is written to KV.
+ * Reads are public. Writes require the X-Admin-Key header to match the
+ * ADMIN_KEY Worker secret (set with: wrangler secret put ADMIN_KEY). If no
+ * ADMIN_KEY secret is set at all, writes are allowed and a warning is
+ * logged, so local development still works.
  */
 
-const CANONICAL_HOST = 'payrentax.me';
+import seedData from "../data/seed.json" with { type: "json" };
+
+const CANONICAL_HOST = "payrentax.me";
+const KV_KEY = "lm-data-v1";
 
 // Hosts that should bypass the redirect and be served directly. Only local
 // dev/preview hosts belong here — never a public domain.
-const BYPASS_HOSTS = new Set(['localhost', '127.0.0.1']);
+const BYPASS_HOSTS = new Set(["localhost", "127.0.0.1"]);
+
+interface KVNamespaceLike {
+  get(key: string, type: "json"): Promise<unknown>;
+  put(key: string, value: string): Promise<void>;
+}
 
 interface Env {
   // Workers Static Assets binding, configured in wrangler.jsonc.
   ASSETS: { fetch(request: Request): Promise<Response> };
+  // KV namespace for admin data, configured in wrangler.jsonc.
+  LITTLE_MAKERS_DATA: KVNamespaceLike;
+  // Admin key for write endpoints. Set as a Worker secret, never in code.
+  ADMIN_KEY?: string;
+}
+
+type Dataset = {
+  articles: Array<Record<string, unknown>>;
+  pins: Array<Record<string, unknown>>;
+  categories: Array<Record<string, unknown>>;
+};
+
+// The seed is the same shape the admin panel uses: { articles, pins, cats }.
+// Normalise it once to the API shape { articles, pins, categories }.
+function seedDataset(): Dataset {
+  const seed = seedData as unknown as {
+    articles?: unknown;
+    pins?: unknown;
+    cats?: unknown;
+    categories?: unknown;
+  };
+  return {
+    articles: Array.isArray(seed.articles) ? (seed.articles as Dataset["articles"]) : [],
+    pins: Array.isArray(seed.pins) ? (seed.pins as Dataset["pins"]) : [],
+    categories: Array.isArray(seed.categories)
+      ? (seed.categories as Dataset["categories"])
+      : Array.isArray(seed.cats)
+        ? (seed.cats as Dataset["categories"])
+        : [],
+  };
+}
+
+function normaliseDataset(raw: unknown): Dataset | null {
+  if (!raw || typeof raw !== "object") return null;
+  const d = raw as { articles?: unknown; pins?: unknown; categories?: unknown; cats?: unknown };
+  if (!Array.isArray(d.articles) || !Array.isArray(d.pins)) return null;
+  const categories = Array.isArray(d.categories)
+    ? d.categories
+    : Array.isArray(d.cats)
+      ? d.cats
+      : [];
+  return {
+    articles: d.articles as Dataset["articles"],
+    pins: d.pins as Dataset["pins"],
+    categories: categories as Dataset["categories"],
+  };
+}
+
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("Origin");
+  return {
+    "Access-Control-Allow-Origin": origin || "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-Admin-Key",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function jsonResponse(
+  request: Request,
+  body: unknown,
+  status = 200,
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...corsHeaders(request),
+    },
+  });
+}
+
+async function loadDataset(env: Env): Promise<Dataset> {
+  try {
+    const stored = await env.LITTLE_MAKERS_DATA.get(KV_KEY, "json");
+    const data = normaliseDataset(stored);
+    if (data) return data;
+  } catch (err) {
+    console.warn("[lm-api] KV read failed, falling back to seed:", err);
+  }
+  // KV is empty (or unreadable): seed it from the bundled defaults.
+  const seed = seedDataset();
+  try {
+    await env.LITTLE_MAKERS_DATA.put(KV_KEY, JSON.stringify(seed));
+  } catch (err) {
+    console.warn("[lm-api] KV seed write failed:", err);
+  }
+  return seed;
+}
+
+async function saveDataset(env: Env, data: Dataset): Promise<void> {
+  await env.LITTLE_MAKERS_DATA.put(KV_KEY, JSON.stringify(data));
+}
+
+/** Constant-time-ish string comparison, so a wrong key is not measurably faster than a right one. */
+function keysMatch(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function isAuthorised(request: Request, env: Env): boolean {
+  if (!env.ADMIN_KEY) {
+    console.warn(
+      "[lm-api] ADMIN_KEY secret is not set — write endpoints are open. " +
+        "Set it with: wrangler secret put ADMIN_KEY",
+    );
+    return true;
+  }
+  const provided = request.headers.get("X-Admin-Key") || "";
+  return provided.length > 0 && keysMatch(provided, env.ADMIN_KEY);
+}
+
+async function handleApi(request: Request, env: Env, url: URL): Promise<Response> {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(request) });
+  }
+
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+
+  if (request.method === "GET") {
+    if (path === "/api/data") {
+      return jsonResponse(request, await loadDataset(env));
+    }
+    if (path === "/api/articles") {
+      return jsonResponse(request, (await loadDataset(env)).articles);
+    }
+    if (path === "/api/pins") {
+      return jsonResponse(request, (await loadDataset(env)).pins);
+    }
+    return jsonResponse(request, { ok: false, error: "Unknown API route." }, 404);
+  }
+
+  if (request.method === "POST") {
+    if (!isAuthorised(request, env)) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "Missing or wrong admin key." },
+        401,
+      );
+    }
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Request body must be valid JSON." }, 400);
+    }
+
+    if (path === "/api/data") {
+      const data = normaliseDataset(body);
+      if (!data) {
+        return jsonResponse(
+          request,
+          { ok: false, error: "Body must be { articles, pins, categories } arrays." },
+          400,
+        );
+      }
+      await saveDataset(env, data);
+      return jsonResponse(request, {
+        ok: true,
+        articles: data.articles.length,
+        pins: data.pins.length,
+        categories: data.categories.length,
+      });
+    }
+
+    if (path === "/api/articles" || path === "/api/pins") {
+      if (!Array.isArray(body)) {
+        return jsonResponse(
+          request,
+          { ok: false, error: "Body must be a JSON array." },
+          400,
+        );
+      }
+      const data = await loadDataset(env);
+      if (path === "/api/articles") data.articles = body as Dataset["articles"];
+      else data.pins = body as Dataset["pins"];
+      await saveDataset(env, data);
+      return jsonResponse(request, {
+        ok: true,
+        articles: data.articles.length,
+        pins: data.pins.length,
+        categories: data.categories.length,
+      });
+    }
+
+    return jsonResponse(request, { ok: false, error: "Unknown API route." }, 404);
+  }
+
+  return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    // The admin data API is handled before the canonical-host redirect and
+    // before the static-asset fallback, so it also works from localhost
+    // and from preview deployments while the site is being built.
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+      return handleApi(request, env, url);
+    }
+
     const host = url.hostname.toLowerCase();
 
     if (host !== CANONICAL_HOST && !BYPASS_HOSTS.has(host)) {
-      url.protocol = 'https:';
+      url.protocol = "https:";
       url.hostname = CANONICAL_HOST;
-      url.port = '';
+      url.port = "";
       // 301: permanent redirect, so search engines consolidate on the
       // canonical domain instead of indexing the workers.dev URL.
       return Response.redirect(url.toString(), 301);

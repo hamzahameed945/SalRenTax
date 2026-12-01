@@ -1,9 +1,18 @@
-/* Little Makers admin — static, offline, no backend.
-   Data lives in this browser only (localStorage key lm-admin-v1).
-   Export JSON to publish changes live via the next site update. */
+/* Little Makers admin — Cloudflare KV is the source of truth.
+   Data loads from GET /api/data and saves via POST /api/data.
+   localStorage (key lm-admin-v1) is kept as an offline backup only.
+   Writes need the admin key (X-Admin-Key header); the key is typed once
+   in the panel and kept in sessionStorage only — never in code, never
+   in localStorage. If the API cannot be reached, the panel falls back
+   to the browser copy and says so. */
 (function () {
   "use strict";
   var LS_KEY = "lm-admin-v1";
+  var API = "/api/data";
+  var KEY_SESSION = "lm-admin-key";
+  var cloudMode = "checking"; // "cloud" | "offline" | "unauthorised" | "checking"
+  var adminKey = "";
+  try { adminKey = sessionStorage.getItem(KEY_SESSION) || ""; } catch (e) {}
   var CATS = [
     { slug: "sensory-play", name: "Sensory Play & Screen-Free", desc: "Calm, screen-free sensory play for toddler and preschool moms — sealed bags, bottles, dry bins, 5-minute setup." },
     { slug: "paper-recycled-crafts", name: "Paper & Recycled Crafts", desc: "Zero-cost and pantry-only crafts from paper, cardboard and the recycling bin — no craft-store trip." },
@@ -123,11 +132,92 @@
     } catch (e) {}
     return defaults();
   }
-  function save() {
+  function saveLocal() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {}
   }
+  function validDataset(d) {
+    return d && Array.isArray(d.articles) && Array.isArray(d.pins) && Array.isArray(d.cats);
+  }
+  function setCloudStatus(mode, detail) {
+    cloudMode = mode;
+    var el = document.getElementById("cloudStatus");
+    var banner = document.getElementById("offlineBanner");
+    var msg = {
+      checking: "Cloud saving: checking…",
+      cloud: "Cloud saving: ON — articles and pins save to Cloudflare.",
+      offline: "Cloud saving: OFF — offline, saving in this browser only.",
+      unauthorised: "Cloud saving: OFF — check admin key."
+    }[mode] || "";
+    if (detail) msg += " " + detail;
+    if (el) el.textContent = msg;
+    if (banner) banner.hidden = mode !== "offline";
+  }
+  function showKeyBox() {
+    var box = document.getElementById("keyBox");
+    if (box) { box.hidden = false; box.scrollIntoView({ behavior: "smooth" }); }
+    var input = document.getElementById("keyInput");
+    if (input) input.focus();
+  }
+  function hideKeyBox() {
+    var box = document.getElementById("keyBox");
+    if (box) box.hidden = true;
+  }
+  function cloudHeaders() {
+    var h = { "Content-Type": "application/json" };
+    if (adminKey) h["X-Admin-Key"] = adminKey;
+    return h;
+  }
+  function cloudLoad() {
+    if (typeof fetch !== "function") { setCloudStatus("offline"); return Promise.resolve(false); }
+    return fetch(API, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (d) {
+      if (!validDataset(d)) throw new Error("Bad dataset from API");
+      data = d;
+      if (!Array.isArray(data.pins)) data.pins = defaults().pins;
+      saveLocal();
+      setCloudStatus("cloud");
+      render();
+      return true;
+    }).catch(function () {
+      setCloudStatus("offline");
+      return false;
+    });
+  }
+  function cloudSave() {
+    if (typeof fetch !== "function") { setCloudStatus("offline"); return Promise.resolve(false); }
+    return fetch(API, {
+      method: "POST",
+      headers: cloudHeaders(),
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (res.status === 401) {
+        setCloudStatus("unauthorised");
+        showKeyBox();
+        return false;
+      }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setCloudStatus("cloud");
+      return true;
+    }).catch(function () {
+      setCloudStatus("offline");
+      return false;
+    });
+  }
+  // Save: localStorage backup first (synchronous, so the panel and the
+  // headless tests always see the change), then push to Cloudflare.
+  function save() {
+    saveLocal();
+    cloudSave();
+  }
+  function savedMessage() {
+    if (cloudMode === "cloud") return "Saved to Cloudflare — it will show on every device.";
+    if (cloudMode === "unauthorised") return "Saved in this browser only — the admin key was not accepted. Enter the admin key to save to Cloudflare.";
+    return "Saved in this browser (Cloudflare is unreachable right now). It will sync when the API is back — or use Export JSON as a backup.";
+  }
   var data = load();
-  if (!Array.isArray(data.pins)) { data.pins = defaults().pins; save(); }
+  if (!Array.isArray(data.pins)) { data.pins = defaults().pins; saveLocal(); }
   var editingId = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -249,7 +339,7 @@
     if (i > -1) data.articles[i] = rec; else data.articles.unshift(rec);
     save(); render();
     $("editor").hidden = true;
-    alert("Saved in this browser. Export JSON to publish it live.");
+    alert(savedMessage());
   });
   $("cancelEdit").addEventListener("click", function () { $("editor").hidden = true; });
   $("addBtn").addEventListener("click", function () { openEditor(null); });
@@ -353,7 +443,7 @@
     if (i > -1) data.pins[i] = rec; else data.pins.unshift(rec);
     save(); render();
     $("pinEditor").hidden = true;
-    alert("Pin saved in this browser. Export JSON to publish it live.");
+    alert(savedMessage());
   });
   $("cancelPinEdit").addEventListener("click", function () { $("pinEditor").hidden = true; });
   $("addPinBtn").addEventListener("click", function () { openPinEditor(null); });
@@ -377,5 +467,41 @@
     $(id).addEventListener("input", renderPins);
     $(id).addEventListener("change", renderPins);
   });
+  // Admin key: typed once in the panel, kept in sessionStorage only.
+  var keyBtn = $("keyBtn");
+  if (keyBtn) keyBtn.addEventListener("click", function () {
+    var box = $("keyBox");
+    if (box && box.hidden) showKeyBox(); else hideKeyBox();
+  });
+  var keySaveBtn = $("keySaveBtn");
+  if (keySaveBtn) keySaveBtn.addEventListener("click", function () {
+    var input = $("keyInput");
+    adminKey = input ? input.value.trim() : "";
+    try {
+      if (adminKey) sessionStorage.setItem(KEY_SESSION, adminKey);
+      else sessionStorage.removeItem(KEY_SESSION);
+    } catch (e) {}
+    if (input) input.value = "";
+    hideKeyBox();
+    setCloudStatus("checking");
+    cloudSave().then(function (ok) {
+      if (ok) alert("Admin key accepted — cloud saving is ON.");
+      else if (cloudMode === "unauthorised") alert("That admin key was not accepted. Try again, or ask for a new one.");
+    });
+  });
+  var keyForgetBtn = $("keyForgetBtn");
+  if (keyForgetBtn) keyForgetBtn.addEventListener("click", function () {
+    adminKey = "";
+    try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
+    var input = $("keyInput");
+    if (input) input.value = "";
+    hideKeyBox();
+    setCloudStatus("unauthorised", "No admin key saved in this browser session.");
+  });
+  // Render the browser copy immediately, then replace it with the cloud
+  // copy when the API answers. If the API cannot be reached, the browser
+  // copy stays and the offline banner shows.
   render();
+  setCloudStatus("checking");
+  cloudLoad();
 })();

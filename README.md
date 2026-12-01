@@ -31,6 +31,27 @@ npm run deploy
 `npm run build` copies `public/` to `dist/`; `wrangler deploy` publishes the
 `salrentax` worker, which redirects every non-canonical host to payrentax.me.
 
+## Admin data (Cloudflare KV)
+
+The admin panel at `/admin/` saves to Cloudflare KV, not just the browser.
+The Worker exposes a small API (`GET/POST /api/data`, `/api/articles`,
+`/api/pins`) backed by the `LITTLE_MAKERS_DATA` KV namespace, key
+`lm-data-v1`. If KV is empty, reads fall back to `data/seed.json` (59
+articles, 10 pins, 5 categories) and the Worker seeds KV itself.
+
+One-time setup, from the repo root:
+
+```bash
+# 1. Seed KV with the defaults (only needed once, or to reset):
+node scripts/seed-kv.mjs   # prints the wrangler command — run the command it shows
+# 2. Set the admin key (writes are refused with 401 without it):
+wrangler secret put ADMIN_KEY
+```
+
+Until `ADMIN_KEY` is set, write endpoints allow writes and log a warning, so
+local development still works. The key is typed once in the admin panel and
+kept in `sessionStorage` only — never in the code or in local storage.
+
 ## Warning
 
 Deploying this replaces payrentax.me. The old site is backed up in
