@@ -1,7 +1,7 @@
 /**
- * Cloudflare Worker entry point.
+ * Cloudflare Worker entry point for the Little Makers static site.
  *
- * The site is a static Astro build served from ./dist via Workers Static
+ * The site is a static build served from ./dist via Workers Static
  * Assets. This tiny Worker sits in front of the assets and enforces one
  * rule: only the real domain is ever allowed to serve the site. Every other
  * hostname the Worker can be reached on — the production *.workers.dev URL,

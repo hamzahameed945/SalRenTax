@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PayRenTax">
-  <!-- Dark background pill so letters are always legible as a favicon -->
-  <rect width="64" height="64" rx="12" fill="#0f172a"/>
-  <!-- PRT letters -->
-  <text x="4"  y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="200" fill="#ffffff" letter-spacing="-1">P</text>
-  <text x="24" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="200" fill="#ffffff" letter-spacing="-1">R</text>
-  <text x="43" y="46" font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="200" fill="#ffffff">T</text>
-  <!-- Green dot above T -->
-  <circle cx="58" cy="10" r="4" fill="#0f6e5b"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#FBF5E9"/><path d="M8 44a24 24 0 0 1 48 0" fill="none" stroke="#E8503A" stroke-width="5"/><path d="M14 44a18 18 0 0 1 36 0" fill="none" stroke="#F6B93B" stroke-width="5"/><path d="M20 44a12 12 0 0 1 24 0" fill="none" stroke="#1F8A8A" stroke-width="5"/><path d="M20 44a6 6 0 0 1 12 0" fill="none" stroke="#6BA368" stroke-width="5"/><path d="M32 20 L46 34 L32 32 L24 42 L28 30 Z" fill="#1E2A3A"/></svg>
