@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-  <meta name="p:domain_verify" content="9b70fcf8a894bf4a711eb59a1ef696c9"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p:domain_verify" content="9b70fcf8a894bf4a711eb59a1ef696c9"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — Articles & Categories | Little Makers</title><meta name="description" content="Little Makers admin: manage articles and categories in your browser.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,21 @@ input[type=search],select{max-width:320px}
 </style></head><body><header class="site"><nav class="nav" aria-label="Main"><a class="logo" href="/">Little <span>Makers</span> &#127752;</a><a class="nlink" href="/">Home</a><a class="nlink" href="/sensory-play/">Sensory Play</a><a class="nlink" href="/paper-recycled-crafts/">Paper & Recycled</a><a class="nlink" href="/learning-crafts/">Learning</a><a class="nlink" href="/gifts-party-crafts/">Gifts & Party</a><a class="nlink" href="/seasonal-crafts/">Seasonal</a><a class="nlink" href="/articles/">All Articles</a><a class="nlink" href="/about/">About</a><a class="nlink" href="/contact/">Contact</a></nav></header><main class="wrap"><section class="hero"><p><span class="eyebrow">Site admin</span></p>
 <h1>Article admin</h1>
 <p>Manage Little Makers articles, pins and categories. Changes save to Cloudflare, so they follow you to any device.</p>
-<div class="note"><strong>Articles and pins save to Cloudflare, so they follow you to any device.</strong> Export JSON is still available as a backup. Writes need the admin key — enter it once with the “Admin key” button below; it is kept only for this browser session.</div>
+<div class="note"><strong>Articles and pins save to Cloudflare, so they follow you to any device.</strong> Export JSON is still available as a backup. This admin is private — enter the admin key below to see and manage articles and pins.</div>
+
+
+</section>
+<section id="loginScreen" aria-label="Admin login" style="background:var(--card);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);padding:22px;margin:24px 0">
+  <h2>Admin login</h2>
+  <p>This admin is private. Enter the admin key to continue.</p>
+  <p id="loginError" hidden style="color:var(--tomato-deep);font-weight:800"></p>
+  <form id="loginForm">
+    <label>Admin key <input id="loginKeyInput" type="password" autocomplete="current-password" placeholder="Paste the admin key"></label>
+    <p><button class="btn" type="submit">Unlock admin</button></p>
+  </form>
+  <p class="small">The key is kept only in this browser session — close the tab and it is gone. Use the Lock button when you finish.</p>
+</section>
+<div id="adminContent" hidden>
 <div class="note" id="offlineBanner" hidden><strong>Offline — saving in this browser only.</strong> <span id="offlineReason">Cloudflare could not be reached.</span> Changes are stored in this browser for now. They will sync when the API is back — or use Export JSON as a backup.</div>
 <p class="small" id="cloudStatus">Cloud saving: checking…</p>
 <section id="keyBox" hidden aria-label="Admin key" style="background:var(--card);border:var(--border);border-radius:16px;box-shadow:var(--shadow-sm);padding:22px;margin:24px 0">
@@ -66,7 +80,7 @@ input[type=search],select{max-width:320px}
   <label>Admin key <input id="keyInput" type="password" autocomplete="off" placeholder="Paste the admin key"></label>
   <p><button class="btn" type="button" id="keySaveBtn">Save key &amp; retry</button>
   <button class="btn paper" type="button" id="keyForgetBtn">Forget key</button></p>
-</section></section>
+</section>
 <div class="admin-stats" id="stats" aria-label="Site stats"></div>
 <div class="toolbar">
   <input type="search" id="q" placeholder="Search titles…" aria-label="Search articles">
@@ -79,6 +93,7 @@ input[type=search],select{max-width:320px}
   <button class="btn paper" id="resetBtn" type="button">Reset to defaults</button>
   <button class="btn paper" id="keyBtn" type="button">Admin key</button>
   <button class="btn paper" id="retryCloudBtn" type="button">Retry cloud connection</button>
+  <button class="btn paper" id="lockBtn" type="button">Lock</button>
 </div>
 <p class="small" id="countLine"></p>
 <div style="overflow-x:auto"><table><thead><tr><th>Title</th><th>Category</th><th>Age</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -131,6 +146,7 @@ input[type=search],select{max-width:320px}
 <p>Five categories at launch. Age and material are tags, not categories — keep it that way.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Slug</th><th>Articles</th><th>Description</th><th></th></tr></thead><tbody id="catRows"></tbody></table></div>
 <p class="small">Category edits save to Cloudflare, same as articles.</p>
+</div>
 <script src="/admin/admin.js"></script></main><footer class="site"><div class="wrap"><nav aria-label="Footer">
 <a href="/">Home</a>
 <a href="/sensory-play/">Sensory Play &amp; Screen-Free</a>

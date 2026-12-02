@@ -33,24 +33,37 @@ npm run deploy
 
 ## Admin data (Cloudflare KV)
 
-The admin panel at `/admin/` saves to Cloudflare KV, not just the browser.
-The Worker exposes a small API (`GET/POST /api/data`, `/api/articles`,
-`/api/pins`) backed by the `LITTLE_MAKERS_DATA` KV namespace, key
-`lm-data-v1`. If KV is empty, reads fall back to `data/seed.json` (59
-articles, 10 pins, 5 categories) and the Worker seeds KV itself.
+The admin panel at `/admin/` is private and saves to Cloudflare KV, not
+just the browser. Nothing is shown before login: the panel shows only a key
+prompt, and every API call needs the admin key. The Worker exposes a small
+API backed by the `LITTLE_MAKERS_DATA` KV namespace, key `lm-data-v1`:
+
+- `POST /api/auth` — `{ "key": "..." }` → `{ ok: true }` when the key matches
+  the `ADMIN_KEY` secret, else 401. This is how the panel checks a typed key.
+- `GET /api/data`, `/api/articles`, `/api/pins` — require the `X-Admin-Key`
+  header; 401 without it.
+- `POST /api/data`, `/api/articles`, `/api/pins` — replace data; same key check.
+- `POST /api/reset` — restore the bundled seed (59 articles, 10 pins,
+  5 categories); same key check. This is what the panel's "Reset to defaults"
+  button calls.
+
+If KV is empty, reads fall back to `data/seed.json` and the Worker seeds KV
+itself. No article or pin data is embedded in the panel's JavaScript — it
+loads everything from the API after login.
 
 One-time setup, from the repo root:
 
 ```bash
 # 1. Seed KV with the defaults (only needed once, or to reset):
 node scripts/seed-kv.mjs   # prints the wrangler command — run the command it shows
-# 2. Set the admin key (writes are refused with 401 without it):
+# 2. Set the admin key (every API call is refused with 401 without it):
 wrangler secret put ADMIN_KEY
 ```
 
-Until `ADMIN_KEY` is set, write endpoints allow writes and log a warning, so
+Until `ADMIN_KEY` is set, all admin endpoints are open and log a warning, so
 local development still works. The key is typed once in the admin panel and
-kept in `sessionStorage` only — never in the code or in local storage.
+kept in `sessionStorage` only — never in the code or in local storage. The
+Lock button clears it and returns to the login screen.
 
 ## Warning
 

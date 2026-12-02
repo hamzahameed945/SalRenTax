@@ -19,22 +19,26 @@
  * run on every request (see the "assets" block there) — without it, static
  * assets would be served directly and this check would be skipped.
  *
- * Admin data API (/api/*) — Cloudflare KV storage for the admin panel:
+ * Admin data API (/api/*) — Cloudflare KV storage for the admin panel.
+ * The panel is private: EVERY /api/* route requires the admin key.
  *
+ *   POST /api/auth     { "key": "..." } -> { ok: true } when the key
+ *                      matches the ADMIN_KEY Worker secret, else 401.
+ *                      This is how the panel checks a typed key without
+ *                      exposing any data.
  *   GET  /api/data     full dataset { articles, pins, categories }
  *   GET  /api/articles just the articles array
  *   GET  /api/pins     just the pins array
  *   POST /api/data     replace the full dataset
  *   POST /api/articles replace the articles array
  *   POST /api/pins     replace the pins array
+ *   POST /api/reset    restore the dataset from the bundled seed
+ *                      (the 59 planned articles, 10 pins, 5 categories)
  *
- * Data lives in the LITTLE_MAKERS_DATA KV namespace under key "lm-data-v1".
- * If KV is empty, reads fall back to the seed in ../data/seed.json (the 59
- * planned articles, 10 pins and 5 categories) and the seed is written to KV.
- * Reads are public. Writes require the X-Admin-Key header to match the
- * ADMIN_KEY Worker secret (set with: wrangler secret put ADMIN_KEY). If no
- * ADMIN_KEY secret is set at all, writes are allowed and a warning is
- * logged, so local development still works.
+ * Reads and writes both require the X-Admin-Key header to match the
+ * ADMIN_KEY Worker secret (set with: wrangler secret put ADMIN_KEY).
+ * If no ADMIN_KEY secret is set at all, all endpoints are open and a
+ * warning is logged, so local development still works.
  */
 
 import seedData from "../data/seed.json" with { type: "json" };
@@ -167,7 +171,7 @@ function keysMatch(a: string, b: string): boolean {
 function isAuthorised(request: Request, env: Env): boolean {
   if (!env.ADMIN_KEY) {
     console.warn(
-      "[lm-api] ADMIN_KEY secret is not set — write endpoints are open. " +
+      "[lm-api] ADMIN_KEY secret is not set — admin endpoints are open. " +
         "Set it with: wrangler secret put ADMIN_KEY",
     );
     return true;
@@ -183,7 +187,37 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
 
   const path = url.pathname.replace(/\/+$/, "") || "/";
 
+  // Key check: the panel posts the typed key here to find out whether it
+  // is right, without any data being returned. Checked BEFORE the generic
+  // header auth below, because the key arrives in the body, not a header.
+  if (request.method === "POST" && path === "/api/auth") {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Request body must be valid JSON." }, 400);
+    }
+    const key =
+      body && typeof body === "object" ? (body as { key?: unknown }).key : undefined;
+    if (!env.ADMIN_KEY) {
+      console.warn("[lm-api] ADMIN_KEY secret is not set — auth check passes in dev.");
+      return jsonResponse(request, { ok: true });
+    }
+    if (typeof key === "string" && key.length > 0 && keysMatch(key, env.ADMIN_KEY)) {
+      return jsonResponse(request, { ok: true });
+    }
+    return jsonResponse(request, { ok: false, error: "Wrong admin key." }, 401);
+  }
+
   if (request.method === "GET") {
+    // The panel is private: reads need the admin key, same as writes.
+    if (!isAuthorised(request, env)) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "Missing or wrong admin key." },
+        401,
+      );
+    }
     if (path === "/api/data") {
       return jsonResponse(request, await loadDataset(env));
     }
@@ -204,6 +238,20 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
         401,
       );
     }
+    // Restore the bundled seed (59 articles, 10 pins, 5 categories).
+    // This is what the panel's "Reset to defaults" button calls.
+    // Handled before the JSON body parse: reset sends no body.
+    if (path === "/api/reset") {
+      const seed = seedDataset();
+      await saveDataset(env, seed);
+      return jsonResponse(request, {
+        ok: true,
+        articles: seed.articles.length,
+        pins: seed.pins.length,
+        categories: seed.categories.length,
+      });
+    }
+
     let body: unknown;
     try {
       body = await request.json();
