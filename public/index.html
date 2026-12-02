@@ -796,114 +796,6 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
   </div>
 </div></section>
 
-<!-- ================= ARTICLE PREVIEW ================= -->
-<section id="article"><div class="wrap">
-  <span class="kicker reveal">Inside one article</span>
-  <h2 class="reveal" style="margin-top:12px">How every tutorial <span class="hl">page</span> looks</h2>
-  <p class="lede reveal">Everything you need before you start: an at-a-glance box with age, time and mess level, a supplies list you tick off as you gather, a photo for every step, and Jump to Instructions + Print buttons that actually work.</p>
-
-  <article class="article reveal">
-    <div class="art-head">
-      <div>
-        <span class="kicker sun">Paper Crafts · Ages 4–5</span>
-        <h3 class="disp" style="font-size:clamp(1.5rem,3.6vw,2.1rem);margin-top:10px">Easy Paper Plate Animals Craft for Preschoolers</h3>
-        <p class="small" style="margin:4px 0 0">By Sarah Miller, mom of two and former preschool teacher · Updated 1 Dec 2026</p>
-      </div>
-      <div class="art-actions">
-        <button class="jumpbtn" id="jumpBtn" type="button">Jump to Instructions ↓</button>
-        <button class="printbtn" id="printBtn" type="button">Printable Version</button>
-        <a class="printbtn" href="#view3d" style="text-decoration:none;display:inline-flex;align-items:center">View in 3D &rarr;</a>
-        <button class="printbtn" id="shareBtn" type="button">Share</button>
-      </div>
-    </div>
-
-    <div class="glance" role="group" aria-label="At a glance">
-      <div class="g"><div class="k">Age</div><div class="v">4–5 years</div></div>
-      <div class="g"><div class="k">Total time</div><div class="v">15 minutes</div></div>
-      <div class="g"><div class="k">Mess level</div><div class="v">Low ●○○</div></div>
-      <div class="g"><div class="k">Supplies</div><div class="v">6 basics</div></div>
-    </div>
-
-    <div class="art-cols">
-      <div class="confetti-zone" id="checkZone">
-        <h3 class="disp">You will need — tick as you gather</h3>
-        <ul class="checklist" id="supplyList">
-          <li><label><input type="checkbox" class="supply"> 5 paper plates (one per animal)</label></li>
-          <li><label><input type="checkbox" class="supply"> Washable paint — orange, grey, white, black</label></li>
-          <li><label><input type="checkbox" class="supply"> Googly eyes, assorted sizes</label></li>
-          <li><label><input type="checkbox" class="supply"> Glue stick (less mess than liquid)</label></li>
-          <li><label><input type="checkbox" class="supply"> Safety scissors — grown-up does the ear cuts</label></li>
-          <li><label><input type="checkbox" class="supply"> Black marker + free printable face templates</label></li>
-        </ul>
-        <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
-        <p class="small" id="progText" aria-live="polite">0 of 6 gathered</p>
-        <p class="small">Adult supervision note: scissors steps are grown-up jobs. All paints listed are washable and non-toxic.</p>
-      </div>
-
-      <div id="stepsZone">
-        <h3 class="disp">Step by step — swipe through</h3>
-        <div class="slider" style="margin-top:12px">
-          <div class="slides" id="slides">
-            <div class="slide"><img src="/images/home/children-s-hands-covered-in-bright-paint-ready-t.jpg" alt="Children's hands covered in bright paint, ready to decorate plates" width="1200" height="675" loading="lazy"><div class="cap"><span class="sn">Step 1 of 4 — Paint</span><p>Paint each plate its animal colour. Hands work as well as brushes — embrace it.</p></div></div>
-            <div class="slide"><img src="/images/home/child-s-hands-holding-up-a-freshly-cut-white-pap.jpg" alt="Hands cutting paper shapes with safety scissors" width="1200" height="800" loading="lazy"><div class="cap"><span class="sn">Step 2 of 4 — Cut</span><p>While plates dry, a grown-up cuts ears and noses from the printable templates.</p></div></div>
-            <div class="slide"><img src="/images/home/paper-plate-animal-crafts-made-by-preschoolers.jpg" alt="Finished paper plate animals arranged on a table" width="575" height="840" loading="lazy"><div class="cap"><span class="sn">Step 3 of 4 — Assemble</span><p>Glue on ears, stick the googly eyes, draw stripes and whiskers with the marker.</p></div></div>
-            <div class="slide"><img src="/images/home/two-children-smiling-while-painting-at-a-table-w.jpg" alt="Children proudly painting together at a table" width="1380" height="920" loading="lazy"><div class="cap"><span class="sn">Step 4 of 4 — Play</span><p>Line up your zoo! Name every animal — this is the photo to pin and share.</p></div></div>
-          </div>
-        </div>
-        <div class="slider-nav">
-          <button class="snav" id="prevSlide" type="button" aria-label="Previous step">‹</button>
-          <div class="dots" id="slideDots" role="tablist" aria-label="Choose step"></div>
-          <button class="snav" id="nextSlide" type="button" aria-label="Next step">›</button>
-        </div>
-        <div class="video-chip">
-          <button class="play" id="videoBtn" type="button" aria-label="Play the 20 second craft video">▶</button>
-          <p style="margin:0"><b>Watch it made in 20 seconds</b><br><span class="small">Vertical video, lazy-loaded with a poster frame — the same clip becomes your Pinterest video pin. Nothing autoplays.</span></p>
-        </div>
-      </div>
-    </div>
-  </article>
-</div></section>
-
-<!-- ================= 3D PREVIEW ================= -->
-<section id="view3d"><div class="wrap">
-  <span class="kicker coral reveal">Hands-on extra</span>
-  <h2 class="reveal" style="margin-top:12px">The 3D craft <span class="hl">preview</span></h2>
-  <p class="lede reveal">Not sure how the finished turtle should look? Drag the slider and turn it around. The preview only loads when you tap “View in 3D”, so the page stays fast for everyone else.</p>
-  <div class="td-wrap">
-    <div class="scene reveal">
-      <div class="model" id="turtleModel" aria-hidden="true">
-        <div class="t-leg" style="left:22px;top:52px"></div>
-        <div class="t-leg" style="left:22px;bottom:26px"></div>
-        <div class="t-leg" style="right:44px;top:46px"></div>
-        <div class="t-leg" style="right:44px;bottom:30px"></div>
-        <div class="t-shell">
-          <span class="t-spot" style="width:34px;height:34px;left:26px;top:20px"></span>
-          <span class="t-spot" style="width:24px;height:24px;left:76px;top:52px"></span>
-          <span class="t-spot" style="width:28px;height:28px;left:116px;top:16px"></span>
-          <span class="t-spot" style="width:18px;height:18px;left:52px;top:70px"></span>
-        </div>
-        <div class="t-head"><span class="t-eye" style="left:13px;top:18px"></span><span class="t-eye" style="right:13px;top:18px"></span></div>
-      </div>
-      <div class="t-shadow" aria-hidden="true"></div>
-      <p class="small" style="text-align:center;margin:8px 0 0"><b>Paper Plate Turtle</b> · printable template + 3D preview</p>
-    </div>
-    <div class="reveal d1">
-      <h3 class="disp" style="font-size:1.4rem">Turn it around</h3>
-      <div class="td-controls">
-        <button class="viewbtn" data-view="-160" type="button">Back</button>
-        <button class="viewbtn" data-view="-70" type="button">Side</button>
-        <button class="viewbtn" data-view="0" aria-pressed="true" type="button">Front</button>
-        <button class="viewbtn" id="spinBtn" type="button" aria-pressed="false">⟳ Auto-spin</button>
-      </div>
-      <div class="td-controls">
-        <label for="rotRange" style="font-weight:900;font-size:.9rem">Rotate</label>
-        <input type="range" id="rotRange" min="-180" max="180" value="0" step="1">
-      </div>
-      <div class="td-note"><span aria-hidden="true">✓</span><span><b>Good to know:</b> the 3D preview only loads when you tap to open it, and a photo shows first — so the page stays fast whether you spin the turtle or not.</span></div>
-      <p style="margin-top:14px">Why bother? A rotating preview is novel and link-worthy for flagship roundups — and it shows moms exactly how the finished craft should look from every side before they start.</p>
-    </div>
-  </div>
-</div></section>
 
 <!-- ================= PINTEREST ================= -->
 <section id="pinterest" class="block-teal"><div class="wrap">
@@ -911,8 +803,6 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
   <h2 class="reveal" style="margin-top:12px">Made to be <span class="hl">pinned</span></h2>
   <p class="lede reveal">Every craft ships with 3–5 fresh pins at 1000 × 1500 px: one bright finished-craft photo, big readable text, your three brand colours. Hover or tap a pin — that is the save moment that brings moms back all week.</p>
   <div class="pingrid">
-    <div class="pin reveal"><img src="/images/home/paper-plate-animal-crafts-made-by-preschoolers.jpg" alt="Pin: paper plate animal crafts for preschoolers" width="575" height="840" loading="lazy"><button class="savebtn pin-save" type="button">Save ♡</button><div class="pintx"><div class="pt">Easy Paper Plate Animals for Preschoolers</div><div class="ps">15 min · free printable templates · littlemakers</div></div></div>
-    <div class="pin reveal d1"><img src="/images/home/autumn-maple-leaves-arranged-on-white-paper-with.jpg" alt="Pin: autumn leaf art ideas collected on a nature walk" width="575" height="840" loading="lazy"><button class="savebtn pin-save" type="button">Save ♡</button><div class="pintx"><div class="pt">Autumn Leaf Art Your Kids Can Make After a Walk</div><div class="ps">Ages 4–5 · zero-cost supplies · littlemakers</div></div></div>
     <div class="pin reveal d2"><img src="/images/home/toddler-scooping-rainbow-rice-in-a-sensory-tray.jpg" alt="Pin: rainbow rice sensory tray for toddlers" width="1200" height="800" loading="lazy"><button class="savebtn pin-save" type="button">Save ♡</button><div class="pintx"><div class="pt">Rainbow Rice Sensory Tray — 10-Minute Setup</div><div class="ps">Ages 2–3 · toddler-safe · littlemakers</div></div></div>
   </div>
   <div class="boards reveal" aria-label="Pinterest boards">
@@ -1149,69 +1039,6 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
     });
   });
 
-  /* supplies checklist + confetti */
-  var supplies = document.querySelectorAll('.supply'), progBar = document.getElementById('progBar'), progText = document.getElementById('progText'), zone = document.getElementById('checkZone'), celebrated = false;
-  var colors = ['#E8503A','#1F8A8A','#F6B93B','#6BA368','#1E2A3A'];
-  
-  function updCheck(){
-    var done = 0; supplies.forEach(function(s){ if (s.checked) done++; s.closest('li').classList.toggle('done', s.checked); });
-    progBar.style.width = (done / supplies.length * 100) + '%';
-    progText.textContent = done === supplies.length ? 'All 6 gathered — you are ready to craft! 🎉' : done + ' of ' + supplies.length + ' gathered';
-    if (done === supplies.length && !celebrated){ celebrated = true; }
-    if (done < supplies.length) celebrated = false;
-  }
-  supplies.forEach(function(s){ s.addEventListener('change', updCheck); });
-
-  /* step slider */
-  var slides = document.getElementById('slides'), total = slides.children.length, idx = 0, dotsWrap = document.getElementById('slideDots');
-  for (var i = 0; i < total; i++){
-    var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to step ' + (i + 1));
-    d.setAttribute('aria-current', i === 0 ? 'true' : 'false');
-    (function(n){ d.addEventListener('click', function(){ goTo(n); }); })(i);
-    dotsWrap.appendChild(d);
-  }
-  function goTo(n){
-    idx = (n + total) % total;
-    slides.style.transform = 'translateX(-' + (idx * 100) + '%)';
-    Array.prototype.forEach.call(dotsWrap.children, function(d, j){ d.setAttribute('aria-current', j === idx ? 'true' : 'false'); });
-  }
-  document.getElementById('prevSlide').addEventListener('click', function(){ goTo(idx - 1); });
-  document.getElementById('nextSlide').addEventListener('click', function(){ goTo(idx + 1); });
-  document.getElementById('jumpBtn').addEventListener('click', function(){
-    document.getElementById('stepsZone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    toast('Jump to Instructions — the button reviewers and moms both love.');
-  });
-  document.getElementById('printBtn').addEventListener('click', function(){
-    window.print();
-  });
-  document.getElementById('shareBtn').addEventListener('click', function(){
-    var url = location.href.split('#')[0] + '#article';
-    function done(){ toast('Link copied — paste it anywhere to share this tutorial.'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, function(){ toast('Copy this link: ' + url); });
-    } else { toast('Copy this link: ' + url); }
-  });
-  document.getElementById('videoBtn').addEventListener('click', function(){
-    document.getElementById('stepsZone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    toast('The 20-second video is not filmed yet — the photo steps below show every stage.');
-  });
-
-  /* 3D turtle */
-  var model = document.getElementById('turtleModel'), range = document.getElementById('rotRange'), spinBtn = document.getElementById('spinBtn');
-  function setRot(v){ model.style.transform = 'rotateY(' + v + 'deg)'; range.value = v; }
-  range.addEventListener('input', function(){ model.classList.remove('spin'); spinBtn.setAttribute('aria-pressed','false'); setRot(range.value); });
-  document.querySelectorAll('[data-view]').forEach(function(b){
-    b.addEventListener('click', function(){
-      model.classList.remove('spin'); spinBtn.setAttribute('aria-pressed','false');
-      document.querySelectorAll('[data-view]').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-      b.setAttribute('aria-pressed','true'); setRot(b.getAttribute('data-view'));
-    });
-  });
-  spinBtn.addEventListener('click', function(){
-    var on = model.classList.toggle('spin');
-    spinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on) model.style.transform = '';
-  });
 
   /* lead magnet (visual demo — nothing is stored or sent) */
   document.getElementById('leadForm').addEventListener('submit', function(ev){
