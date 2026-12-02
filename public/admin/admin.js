@@ -97,8 +97,35 @@
     if (adminKey) h["X-Admin-Key"] = adminKey;
     return h;
   }
-  function cloudLoad() {
+  function fmtTime(d) {
+    try { return d.toLocaleTimeString("en-GB"); } catch (e) { return d.toTimeString().slice(0, 8); }
+  }
+  // "Last synced" line: proves the numbers on screen are the numbers
+  // Cloudflare holds right now, and when they were last confirmed.
+  function setLastSynced(d) {
+    lastSyncedAt = d || new Date();
+    refreshPending = false;
+    if (typeof document === "undefined") return;
+    var el = $("lastSynced");
+    if (el) el.textContent = "Last synced: " + fmtTime(lastSyncedAt);
+    var rn = $("refreshNote");
+    if (rn) rn.hidden = true;
+  }
+  function showSyncNote() {
+    if (typeof document === "undefined") return;
+    var sn = $("syncNote");
+    if (sn) { sn.textContent = "Updated just now — " + fmtTime(new Date()); sn.hidden = false; }
+  }
+  // True while an article or pin editor is open: a background refresh must
+  // never silently replace the dataset underneath an open editor.
+  function isEditing() {
+    if (typeof document === "undefined") return false;
+    var ed = $("editor"), pe = $("pinEditor");
+    return (ed && !ed.hidden) || (pe && !pe.hidden);
+  }
+  function cloudLoad(opts) {
     if (typeof fetch !== "function") { setCloudStatus("offline"); return Promise.resolve(false); }
+    var background = !!(opts && opts.background);
     return fetch(API, { cache: "no-store", headers: cloudHeaders() }).then(function (res) {
       if (res.status === 401) {
         var e401 = new Error("unauthorised");
@@ -110,10 +137,18 @@
     }).then(function (d) {
       var n = normaliseDataset(d);
       if (!n) throw new Error("bad data from server — the API did not return articles, pins and categories");
+      var before = "";
+      try { before = JSON.stringify(data); } catch (e) {}
       data = n;
       if (!Array.isArray(data.pins)) data.pins = [];
       saveLocal();
       setCloudStatus("cloud");
+      setLastSynced(new Date());
+      if (background) {
+        var after = "";
+        try { after = JSON.stringify(data); } catch (e) {}
+        if (before !== after) showSyncNote();
+      }
       render();
       return true;
     }).catch(function (err) {
@@ -150,11 +185,46 @@
       return false;
     });
   }
-  // Save: localStorage backup first (synchronous, so the panel and the
-  // headless tests always see the change), then push to Cloudflare.
+  // Save: local backup first, push to Cloudflare, then re-fetch the server
+  // copy and re-render from it — so the numbers on screen are the numbers
+  // Cloudflare actually holds, not just what this tab thinks it sent.
+  // Returns a promise resolving to true only when Cloudflare confirmed
+  // the save AND the fresh copy loaded. Callers must await it before
+  // telling the user the save succeeded.
   function save() {
     saveLocal();
-    cloudSave();
+    return cloudSave().then(function (ok) {
+      if (!ok) return false;
+      return cloudLoad();
+    });
+  }
+  // Background sync: re-fetch the server copy. If an editor is open with
+  // unsaved changes, never clobber it — remember the refresh is pending
+  // and offer a manual Refresh button instead.
+  function refreshFromCloud() {
+    if (!loggedIn) return Promise.resolve(false);
+    if (isEditing()) {
+      refreshPending = true;
+      if (typeof document !== "undefined") {
+        var rn = $("refreshNote");
+        if (rn) rn.hidden = false;
+      }
+      return Promise.resolve(false);
+    }
+    return cloudLoad({ background: true });
+  }
+  function startSyncTimer() {
+    stopSyncTimer();
+    if (typeof setInterval === "function") {
+      syncTimer = setInterval(function () {
+        if (!loggedIn) return;
+        if (typeof document !== "undefined" && document.hidden) return;
+        refreshFromCloud();
+      }, 30000);
+    }
+  }
+  function stopSyncTimer() {
+    if (syncTimer !== null) { try { clearInterval(syncTimer); } catch (e) {} syncTimer = null; }
   }
   function savedMessage() {
     if (cloudMode === "cloud") return "Saved to Cloudflare — it will show on every device.";
@@ -164,9 +234,19 @@
   var data = emptyData();
   var loggedIn = false;
   var editingId = null;
+  // Realtime sync state: when the numbers were last confirmed against
+  // Cloudflare, the 30-second background refresh timer, and whether a
+  // refresh is waiting because an editor is open.
+  var lastSyncedAt = null;
+  var syncTimer = null;
+  var refreshPending = false;
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function slugify(s) {
+    return String(s == null ? "" : s).toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "article";
+  }
 
   function renderStats() {
     var pub = data.articles.filter(function (a) { return a.status === "Published"; }).length;
@@ -282,9 +362,12 @@
     if (!rec.title) return;
     var i = data.articles.findIndex(function (a) { return a.id === rec.id; });
     if (i > -1) data.articles[i] = rec; else data.articles.unshift(rec);
-    save(); render();
+    var p = save(); render();
     $("editor").hidden = true;
-    alert(savedMessage());
+    // Wait for the save to be confirmed by Cloudflare before saying so:
+    // savedMessage() reads the live cloud status, which is only true
+    // once the POST — and the re-fetch after it — have finished.
+    p.then(function () { render(); alert(savedMessage()); });
   });
   $("cancelEdit").addEventListener("click", function () { $("editor").hidden = true; });
   $("addBtn").addEventListener("click", function () { openEditor(null); });
@@ -392,9 +475,9 @@
     if (!rec.title) return;
     var i = (data.pins || []).findIndex(function (x) { return x.id === rec.id; });
     if (i > -1) data.pins[i] = rec; else data.pins.unshift(rec);
-    save(); render();
+    var p2 = save(); render();
     $("pinEditor").hidden = true;
-    alert(savedMessage());
+    p2.then(function () { render(); alert(savedMessage()); });
   });
   $("cancelPinEdit").addEventListener("click", function () { $("pinEditor").hidden = true; });
   $("addPinBtn").addEventListener("click", function () { openPinEditor(null); });
@@ -442,6 +525,21 @@
       if (ok) alert("Cloud saving is ON — loaded " + data.articles.length + " articles from Cloudflare.");
     });
   });
+  var refreshNowBtn = $("refreshNowBtn");
+  if (refreshNowBtn) refreshNowBtn.addEventListener("click", function () {
+    if (isEditing() && !confirm("You have unsaved changes in the editor. Refreshing will discard them. Continue?")) return;
+    cloudLoad();
+  });
+  // Live refresh: re-fetch whenever the tab comes back into view or the
+  // window regains focus, so edits made on another device or tab show up.
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refreshFromCloud();
+    });
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("focus", function () { refreshFromCloud(); });
+  }
   var keyForgetBtn = $("keyForgetBtn");
   if (keyForgetBtn) keyForgetBtn.addEventListener("click", function () { lock(); });
   // ---- Login gate: nothing is rendered before a successful login. ----
@@ -464,6 +562,7 @@
     loggedIn = true;
     if (loginScreen) loginScreen.hidden = true;
     if (adminContent) adminContent.hidden = false;
+    startSyncTimer();
   }
   // Hide all data and return to the login screen. The localStorage backup
   // stays in this browser (it is only ever read back after a login).
@@ -471,11 +570,17 @@
     adminKey = "";
     try { sessionStorage.removeItem(KEY_SESSION); } catch (e) {}
     data = emptyData();
+    stopSyncTimer();
+    lastSyncedAt = null;
+    refreshPending = false;
     if (typeof document === "undefined") return;
     var rows = $("rows"); if (rows) rows.innerHTML = "";
     var pinRows = $("pinRows"); if (pinRows) pinRows.innerHTML = "";
     var catRows = $("catRows"); if (catRows) catRows.innerHTML = "";
     var stats = $("stats"); if (stats) stats.innerHTML = "";
+    var ls = $("lastSynced"); if (ls) ls.textContent = "Last synced: —";
+    var sn = $("syncNote"); if (sn) sn.hidden = true;
+    var rn = $("refreshNote"); if (rn) rn.hidden = true;
     var countLine = $("countLine"); if (countLine) countLine.textContent = "";
     var pinCountLine = $("pinCountLine"); if (pinCountLine) pinCountLine.textContent = "";
     var editor = $("editor"); if (editor) editor.hidden = true;
