@@ -132,22 +132,22 @@ section{padding:58px 0 6px;position:relative}
 .badge-float.b2{right:0;top:16px;transform:rotate(2deg)}
 .badge-float .n{font-family:var(--font-d);color:var(--tomato-deep);font-size:1.05rem}
 /* paper plane: crosses the hero once on load */
-.plane{position:absolute;top:2px;left:-90px;width:52px;height:36px;z-index:1;pointer-events:none;opacity:0;animation:planeFly 3.4s ease-in-out .5s 1 forwards}
-@keyframes planeFly{0%{opacity:0;transform:translate(0,0) rotate(6deg)}8%{opacity:1}55%{transform:translate(55vw,-26px) rotate(-4deg)}92%{opacity:1}100%{opacity:0;transform:translate(112vw,10px) rotate(3deg)}}
+.plane{position:absolute;top:2px;left:-90px;width:52px;height:36px;z-index:1;pointer-events:none;opacity:0;}
+
 .trustrow{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-weight:800;font-size:.92rem;color:var(--muted)}
 .trustrow span::before{content:"✓ ";color:var(--teal-deep);font-weight:900}
 
 /* ---------- marquee: flat washi strip ---------- */
 .marquee{background:var(--teal-deep);color:#fff;overflow:hidden;padding:11px 0;transform:rotate(-1.1deg);width:calc(100% + 20px);margin-left:-10px;border-top:var(--border);border-bottom:var(--border)}
-.mq-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.mq-track{display:flex;gap:0;width:max-content;}
 .mq-track span{font-family:var(--font-d);font-weight:600;font-size:1.02rem;padding:0 16px;white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
+
 
 /* ---------- reveal: cards drop in, staggered, rotation settle ---------- */
-.reveal{transition:transform .38s var(--ease-spring),opacity .3s ease}
-.reveal.pre{transform:translateY(-18px) rotate(-1.4deg)}
+.reveal{}
+.reveal.pre{}
 .reveal.pre.in{transform:none}
-.reveal.d1{transition-delay:.07s}.reveal.d2{transition-delay:.14s}.reveal.d3{transition-delay:.21s}
+
 
 /* ---------- alternate section blocks with wavy SVG edges ---------- */
 .block-alt{background:var(--paper-2);margin-top:24px}
@@ -178,10 +178,10 @@ section{padding:58px 0 6px;position:relative}
 .agecard.a3{transform:rotate(-1deg)}
 .agecard.a3 .ph{aspect-ratio:4/2.9}
 .agecard.a3 .tape{top:52px;left:-34px;transform:rotate(-90deg);background:var(--teal)}
-.agecard:hover{animation:wiggle .45s ease-in-out}
-@keyframes wiggle{0%{transform:rotate(0)}25%{transform:rotate(2deg)}55%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+.agecard:hover{}
+
 .agecard.a1:hover{animation-name:wiggleL}
-@keyframes wiggleL{0%{transform:rotate(-2deg)}25%{transform:rotate(0)}55%{transform:rotate(-4deg)}100%{transform:rotate(-2deg)}}
+
 .age-tag{display:inline-block;font-weight:900;font-size:.92rem;padding:6px 14px;border:var(--border-2);border-radius:999px;color:var(--ink)}
 .tag-tod{background:var(--sun)}
 .tag-pre{background:var(--tomato-deep);color:#fff}
@@ -272,8 +272,8 @@ section{padding:58px 0 6px;position:relative}
 .progress{height:14px;background:var(--paper-2);border:var(--border-2);border-radius:99px;overflow:hidden;margin:12px 0 4px}
 .progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .35s}
 .confetti-zone{position:relative}
-.confetti{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:confFall 1.15s ease-in forwards;z-index:5}
-@keyframes confFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(150px) rotate(560deg);opacity:0}}
+.confetti{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:5}
+
 .slider{border-radius:var(--r-md);overflow:hidden;border:var(--border)}
 .slides{display:flex;transition:transform .55s cubic-bezier(.3,1,.3,1)}
 .slide{min-width:100%;position:relative}
@@ -294,8 +294,8 @@ section{padding:58px 0 6px;position:relative}
 @media(min-width:900px){.td-wrap{grid-template-columns:1fr 1fr}}
 .scene{background:var(--paper-2);border:var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:34px 20px 22px;perspective:900px;overflow:hidden;position:relative}
 .model{width:230px;height:190px;margin:0 auto;position:relative;transform-style:preserve-3d;transition:transform .25s ease-out}
-.model.spin{animation:spin3d 7s linear infinite}
-@keyframes spin3d{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.model.spin{}
+
 .t-shell{position:absolute;left:50%;top:44px;width:170px;height:120px;margin-left:-85px;border-radius:50%;background:var(--leaf);border:3px solid var(--ink);transform:translateZ(28px)}
 .t-spot{position:absolute;border-radius:50%;background:var(--leaf-deep);opacity:.6}
 .t-head{position:absolute;right:2px;top:74px;width:56px;height:56px;border-radius:50%;background:#9CC184;border:3px solid var(--ink);transform:translateZ(46px)}
@@ -370,16 +370,16 @@ footer li a:hover{color:var(--tomato-deep)}
 .toast.show{transform:translate(-50%,0)}
 
 /* ---------- motion off / reduced ---------- */
-body.no-motion *,body.no-motion *::before,body.no-motion *::after{animation:none!important;transition:none!important}
+body.no-motion *,body.no-motion *::before,body.no-motion *::after{transition:none!important}
 body.no-motion .reveal{opacity:1!important;transform:none!important}
 body.no-motion .plane{display:none}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .reveal{opacity:1!important;transform:none!important}
-  .mq-track{animation:none}
+  .mq-track{}
   .plane{display:none}
-  .agecard:hover{animation:none}
+  .agecard:hover{}
 }
 a.catcard{display:block;color:inherit;text-decoration:none}
 a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
@@ -390,7 +390,7 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
 
 <div class="conceptbar"><div class="wrap">
   <span><b>Little Makers</b> — easy, tested crafts for busy moms. New ideas every week, most ready in under 20 minutes, plus a free printable pack below.</span>
-  <button class="motionbtn" id="motionBtn" aria-pressed="true">Animations: ON</button>
+  
 </div></div>
 
 <header class="sitehead">
@@ -412,7 +412,7 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
 
 <!-- ================= HERO ================= -->
 <div class="hero">
-  <svg class="plane" viewBox="0 0 64 44" aria-hidden="true"><path d="M3 22 L61 4 L44 40 L35 27 Z M35 27 L61 4" fill="#FFFDF6" stroke="#1E2A3A" stroke-width="3" stroke-linejoin="round"/></svg>
+  
   <div class="wrap hero-grid">
     <div>
       <span class="pill">Start here · Easy crafts for busy moms · Ages 2–8</span>
@@ -444,9 +444,7 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack">
-  <span>Paper Crafts •</span><span>Handprint Art •</span><span>Sensory Play •</span><span>Christmas •</span><span>Halloween •</span><span>Recycled Crafts •</span><span>Nature Crafts •</span><span>Free Printables •</span><span>5-Minute Crafts •</span><span>Cards &amp; Gifts •</span>
-</div></div>
+
 
 
 <!-- ================= BROWSE BY AGE ================= -->
@@ -843,20 +841,6 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
   var toastEl = document.getElementById('toast'), toastT;
   function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400); }
 
-  /* motion toggle */
-  var mBtn = document.getElementById('motionBtn');
-  mBtn.addEventListener('click', function(){
-    var off = document.body.classList.toggle('no-motion');
-    mBtn.textContent = off ? 'Animations: OFF' : 'Animations: ON';
-    mBtn.setAttribute('aria-pressed', off ? 'false' : 'true');
-    toast(off ? 'Animations paused — this is how reduced-motion visitors see the site.' : 'Animations back on — transform + opacity only, so taps stay instant.');
-  });
-  if (reduced){ mBtn.textContent = 'Animations: REDUCED (your system setting)'; }
-
-
-  /* marquee duplicate for seamless loop */
-  var mq = document.getElementById('mqTrack'); mq.innerHTML += mq.innerHTML;
-
   /* scroll reveal + gauges + counters (fail-safe: everything becomes visible even if the observer never fires) */
   function activate(el){
     if (el.classList.contains('in')) return;
@@ -999,23 +983,12 @@ a.top20-link{display:flex;align-items:center;gap:10px;color:inherit;text-decorat
   /* supplies checklist + confetti */
   var supplies = document.querySelectorAll('.supply'), progBar = document.getElementById('progBar'), progText = document.getElementById('progText'), zone = document.getElementById('checkZone'), celebrated = false;
   var colors = ['#E8503A','#1F8A8A','#F6B93B','#6BA368','#1E2A3A'];
-  function confetti(){
-    if (reduced || document.body.classList.contains('no-motion')) return;
-    for (var i = 0; i < 26; i++){
-      var s = document.createElement('span'); s.className = 'confetti';
-      s.style.left = (8 + Math.random() * 84) + '%'; s.style.top = '6px';
-      s.style.background = colors[i % colors.length];
-      s.style.animationDelay = (Math.random() * .25) + 's';
-      s.style.transform = 'rotate(' + (Math.random() * 180) + 'deg)';
-      zone.appendChild(s);
-      (function(el){ setTimeout(function(){ el.remove(); }, 1600); })(s);
-    }
-  }
+  
   function updCheck(){
     var done = 0; supplies.forEach(function(s){ if (s.checked) done++; s.closest('li').classList.toggle('done', s.checked); });
     progBar.style.width = (done / supplies.length * 100) + '%';
     progText.textContent = done === supplies.length ? 'All 6 gathered — you are ready to craft! 🎉' : done + ' of ' + supplies.length + ' gathered';
-    if (done === supplies.length && !celebrated){ celebrated = true; confetti(); }
+    if (done === supplies.length && !celebrated){ celebrated = true; }
     if (done < supplies.length) celebrated = false;
   }
   supplies.forEach(function(s){ s.addEventListener('change', updCheck); });
