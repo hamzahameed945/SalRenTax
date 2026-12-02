@@ -45,6 +45,7 @@ import seedData from "../data/seed.json" with { type: "json" };
 
 const CANONICAL_HOST = "payrentax.me";
 const KV_KEY = "lm-data-v1";
+const SUBS_KEY = "lm-subscribers-v1";
 
 // Hosts that should bypass the redirect and be served directly. Only local
 // dev/preview hosts belong here — never a public domain.
@@ -209,6 +210,42 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
     return jsonResponse(request, { ok: false, error: "Wrong admin key." }, 401);
   }
 
+  // Public newsletter signup — the ONLY unauthenticated write in the API.
+  // Append-only, validated, de-duplicated and capped; it can never read or
+  // change the admin dataset. Subscribers live under their own KV key and
+  // are readable by the admin via GET /api/subscribers (key required).
+  if (request.method === "POST" && path === "/api/subscribe") {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse(request, { ok: false, error: "Request body must be valid JSON." }, 400);
+    }
+    const email =
+      body && typeof body === "object" ? (body as { email?: unknown }).email : undefined;
+    if (
+      typeof email !== "string" ||
+      email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
+    ) {
+      return jsonResponse(request, { ok: false, error: "Please enter a valid email address." }, 400);
+    }
+    const clean = email.trim().toLowerCase();
+    let list: Array<{ email: string; at: string }> = [];
+    try {
+      const stored = await env.LITTLE_MAKERS_DATA.get(SUBS_KEY, "json");
+      if (Array.isArray(stored)) list = stored as typeof list;
+    } catch {}
+    if (!list.some((s) => s.email === clean)) {
+      if (list.length >= 10000) {
+        return jsonResponse(request, { ok: false, error: "Subscriber list is full." }, 503);
+      }
+      list.push({ email: clean, at: new Date().toISOString() });
+      await env.LITTLE_MAKERS_DATA.put(SUBS_KEY, JSON.stringify(list));
+    }
+    return jsonResponse(request, { ok: true });
+  }
+
   if (request.method === "GET") {
     // The panel is private: reads need the admin key, same as writes.
     if (!isAuthorised(request, env)) {
@@ -217,6 +254,14 @@ async function handleApi(request: Request, env: Env, url: URL): Promise<Response
         { ok: false, error: "Missing or wrong admin key." },
         401,
       );
+    }
+    if (path === "/api/subscribers") {
+      try {
+        const stored = await env.LITTLE_MAKERS_DATA.get(SUBS_KEY, "json");
+        return jsonResponse(request, Array.isArray(stored) ? stored : []);
+      } catch {
+        return jsonResponse(request, []);
+      }
     }
     if (path === "/api/data") {
       return jsonResponse(request, await loadDataset(env));
