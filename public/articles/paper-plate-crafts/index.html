@@ -46,7 +46,7 @@ input,textarea{width:100%;padding:12px;border:var(--border);border-radius:10px;b
 .actions .copied{font-weight:800;color:var(--teal-deep);display:none}
 .faq h3{margin-top:1.2em}
 </style></head>
-<body><header class="site"><nav class="nav" aria-label="Main"><a class="logo" href="/">Little <span>Makers</span> &#127752;</a><a class="nlink" href="/">Home</a><a class="nlink" href="/sensory-play/">Sensory Play</a><a class="nlink" href="/paper-recycled-crafts/">Paper &amp; Recycled</a><a class="nlink" href="/learning-crafts/">Learning</a><a class="nlink" href="/gifts-party-crafts/">Gifts &amp; Party</a><a class="nlink" href="/seasonal-crafts/">Seasonal</a><a class="nlink" href="/about/">About</a><a class="nlink" href="/contact/">Contact</a><a class="nlink" href="/privacy-policy/">Privacy</a><a class="nlink" href="/terms-of-service/">Terms</a><a class="nlink" href="/disclaimer/">Disclaimer</a><a class="btn sun" href="/#printables">Free Printables</a></nav></header><main class="wrap">
+<body><header class="site"><nav class="nav" aria-label="Main"><a class="logo" href="/">Little <span>Makers</span> &#127752;</a><a class="nlink" href="/">Home</a><a class="nlink" href="/sensory-play/">Sensory Play</a><a class="nlink" href="/paper-recycled-crafts/">Paper & Recycled</a><a class="nlink" href="/learning-crafts/">Learning</a><a class="nlink" href="/gifts-party-crafts/">Gifts & Party</a><a class="nlink" href="/seasonal-crafts/">Seasonal</a><a class="nlink" href="/articles/" aria-current="page">All Articles</a><a class="nlink" href="/about/">About</a><a class="nlink" href="/contact/">Contact</a></nav></header><main class="wrap">
 <p class="crumbs"><a href="/">Home</a> / <a href="/paper-recycled-crafts/">Paper &amp; Recycled Crafts</a> / 21 Paper Plate Crafts for Preschool Moms With No Craft Store Trip</p>
 <div class="actions"><button class="btn teal" id="saveBtn" type="button">Save</button><button class="btn sun" id="printBtn" type="button">Print</button><button class="btn paper" id="shareBtn" type="button">Share</button><span class="copied" id="copiedMsg">Link copied</span></div>
 <section class="hero"><p><span class="eyebrow">Paper &amp; Recycled Crafts</span></p><h1>21 Paper Plate Crafts for Preschool Moms With No Craft Store Trip</h1><p>By Little Makers &middot; Updated 1 December 2026</p></section>
@@ -149,7 +149,19 @@ input,textarea{width:100%;padding:12px;border:var(--border);border-radius:10px;b
 <li><a href="/articles/mess-free-sensory-bags/">21 Mess-Free Sensory Bags for Toddler Moms Who Dread Cleanup</a></li>
 </ul>
 </main><footer class="site"><div class="wrap"><nav aria-label="Footer">
-<a href="/">Home</a><a href="/sensory-play/">Sensory Play</a><a href="/paper-recycled-crafts/">Paper &amp; Recycled</a><a href="/learning-crafts/">Learning</a><a href="/gifts-party-crafts/">Gifts &amp; Party</a><a href="/seasonal-crafts/">Seasonal</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/admin/">Admin</a>
+<a href="/">Home</a>
+<a href="/sensory-play/">Sensory Play &amp; Screen-Free</a>
+<a href="/paper-recycled-crafts/">Paper &amp; Recycled Crafts</a>
+<a href="/learning-crafts/">Learning Crafts</a>
+<a href="/gifts-party-crafts/">Gifts, Keepsakes &amp; Party</a>
+<a href="/seasonal-crafts/">Seasonal &amp; Holiday Crafts</a>
+<a href="/articles/">All Articles</a>
+<a href="/about/">About</a>
+<a href="/contact/">Contact</a>
+<a href="/privacy-policy/">Privacy Policy</a>
+<a href="/terms-of-service/">Terms of Service</a>
+<a href="/disclaimer/">Disclaimer</a>
+<a href="/admin/">Admin</a>
 </nav><p><strong>Little Makers is for parents and guardians. Crafts are made together with children &mdash; adult supervision required.</strong></p><p>&copy; 2026 Little Makers</p></div></footer>
 <script>
 (function(){var key='lm-saved';var slug='paper-plate-crafts';var saveBtn=document.getElementById('saveBtn');function getSaved(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}function isSaved(){return getSaved().indexOf(slug)!==-1}function render(){saveBtn.textContent=isSaved()?'Saved \u2713':'Save'}saveBtn.addEventListener('click',function(){var s=getSaved();var i=s.indexOf(slug);if(i===-1){s.push(slug)}else{s.splice(i,1)}try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}render()});document.getElementById('printBtn').addEventListener('click',function(){window.print()});document.getElementById('shareBtn').addEventListener('click',function(){var url=location.href;function done(){var m=document.getElementById('copiedMsg');m.style.display='inline';setTimeout(function(){m.style.display='none'},2000)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){fallback()})}else{fallback()}function fallback(){var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}});render()})();

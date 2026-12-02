@@ -128,7 +128,7 @@
   function load() {
     try {
       var raw = localStorage.getItem(LS_KEY);
-      if (raw) { var d = JSON.parse(raw); if (d && d.articles) return d; }
+      if (raw) { var d = JSON.parse(raw); if (d && d.articles) { var n = normaliseDataset(d); return n || d; } }
     } catch (e) {}
     return defaults();
   }
@@ -136,7 +136,21 @@
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {}
   }
   function validDataset(d) {
-    return d && Array.isArray(d.articles) && Array.isArray(d.pins) && Array.isArray(d.cats);
+    // The API returns `categories`; the panel (and its localStorage copy)
+    // historically used `cats`. Accept either key.
+    return d && Array.isArray(d.articles) && Array.isArray(d.pins) &&
+           (Array.isArray(d.cats) || Array.isArray(d.categories));
+  }
+  // Normalise any dataset shape to the panel's shape, keeping BOTH keys so
+  // the API, localStorage and exports all agree: { articles, pins, cats, categories }.
+  function normaliseDataset(d) {
+    if (!validDataset(d)) return null;
+    var cats = Array.isArray(d.cats) ? d.cats : d.categories;
+    var out = JSON.parse(JSON.stringify(d));
+    out.cats = cats;
+    out.categories = cats;
+    if (!Array.isArray(out.pins)) out.pins = defaults().pins;
+    return out;
   }
   function setCloudStatus(mode, detail) {
     cloudMode = mode;
@@ -150,7 +164,13 @@
     }[mode] || "";
     if (detail) msg += " " + detail;
     if (el) el.textContent = msg;
-    if (banner) banner.hidden = mode !== "offline";
+    if (banner) {
+      banner.hidden = mode !== "offline" && mode !== "unauthorised";
+      var reason = document.getElementById("offlineReason");
+      if (reason) reason.textContent = detail || (mode === "unauthorised"
+        ? "The admin key was not accepted."
+        : "Cloudflare could not be reached.");
+    }
   }
   function showKeyBox() {
     var box = document.getElementById("keyBox");
@@ -170,18 +190,19 @@
   function cloudLoad() {
     if (typeof fetch !== "function") { setCloudStatus("offline"); return Promise.resolve(false); }
     return fetch(API, { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw new Error("HTTP " + res.status + " from the API");
       return res.json();
     }).then(function (d) {
-      if (!validDataset(d)) throw new Error("Bad dataset from API");
-      data = d;
+      var n = normaliseDataset(d);
+      if (!n) throw new Error("bad data from server — the API did not return articles, pins and categories");
+      data = n;
       if (!Array.isArray(data.pins)) data.pins = defaults().pins;
       saveLocal();
       setCloudStatus("cloud");
       render();
       return true;
-    }).catch(function () {
-      setCloudStatus("offline");
+    }).catch(function (err) {
+      setCloudStatus("offline", err && err.message ? err.message : "network error — could not reach the API");
       return false;
     });
   }
@@ -190,18 +211,18 @@
     return fetch(API, {
       method: "POST",
       headers: cloudHeaders(),
-      body: JSON.stringify(data)
+      body: JSON.stringify(Object.assign({}, data, { categories: data.cats }))
     }).then(function (res) {
       if (res.status === 401) {
-        setCloudStatus("unauthorised");
+        setCloudStatus("unauthorised", "HTTP 401 — the admin key was not accepted");
         showKeyBox();
         return false;
       }
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) throw new Error("HTTP " + res.status + " from the API");
       setCloudStatus("cloud");
       return true;
-    }).catch(function () {
-      setCloudStatus("offline");
+    }).catch(function (err) {
+      setCloudStatus("offline", err && err.message ? err.message : "network error — could not reach the API");
       return false;
     });
   }
@@ -386,8 +407,8 @@
     r.onload = function () {
       try {
         var d = JSON.parse(r.result);
-        if (!d || !Array.isArray(d.articles) || !Array.isArray(d.cats)) throw new Error("bad file");
-        data = d; save(); render();
+        if (!d || !validDataset(d)) throw new Error("bad file");
+        data = normaliseDataset(d); save(); render();
         alert("Imported " + d.articles.length + " articles.");
       } catch (e) { alert("That file could not be imported — it must be an articles.json exported from this panel."); }
       ev.target.value = "";
@@ -487,6 +508,13 @@
     cloudSave().then(function (ok) {
       if (ok) alert("Admin key accepted — cloud saving is ON.");
       else if (cloudMode === "unauthorised") alert("That admin key was not accepted. Try again, or ask for a new one.");
+    });
+  });
+  var retryBtn = $("retryCloudBtn");
+  if (retryBtn) retryBtn.addEventListener("click", function () {
+    setCloudStatus("checking");
+    cloudLoad().then(function (ok) {
+      if (ok) alert("Cloud saving is ON — loaded " + data.articles.length + " articles from Cloudflare.");
     });
   });
   var keyForgetBtn = $("keyForgetBtn");

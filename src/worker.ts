@@ -64,6 +64,9 @@ type Dataset = {
   articles: Array<Record<string, unknown>>;
   pins: Array<Record<string, unknown>>;
   categories: Array<Record<string, unknown>>;
+  // `cats` is the same array under the panel's historical key, so old
+  // admin copies and exports keep working. The API accepts either key.
+  cats: Array<Record<string, unknown>>;
 };
 
 // The seed is the same shape the admin panel uses: { articles, pins, cats }.
@@ -75,14 +78,16 @@ function seedDataset(): Dataset {
     cats?: unknown;
     categories?: unknown;
   };
+  const categories: Dataset["categories"] = Array.isArray(seed.categories)
+    ? (seed.categories as Dataset["categories"])
+    : Array.isArray(seed.cats)
+      ? (seed.cats as Dataset["categories"])
+      : [];
   return {
     articles: Array.isArray(seed.articles) ? (seed.articles as Dataset["articles"]) : [],
     pins: Array.isArray(seed.pins) ? (seed.pins as Dataset["pins"]) : [],
-    categories: Array.isArray(seed.categories)
-      ? (seed.categories as Dataset["categories"])
-      : Array.isArray(seed.cats)
-        ? (seed.cats as Dataset["categories"])
-        : [],
+    categories: categories,
+    cats: categories,
   };
 }
 
@@ -99,6 +104,7 @@ function normaliseDataset(raw: unknown): Dataset | null {
     articles: d.articles as Dataset["articles"],
     pins: d.pins as Dataset["pins"],
     categories: categories as Dataset["categories"],
+    cats: categories as Dataset["categories"],
   };
 }
 
