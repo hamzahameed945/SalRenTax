@@ -1,0 +1,8 @@
+name = "little-makers"
+compatibility_date = "2024-01-01"
+
+pages_build_output_dir = "dist"
+
+[[kv_namespaces]]
+binding = "LITTLE_MAKERS_DATA"
+id = "7243409a5ab742b097a3341696f10827"

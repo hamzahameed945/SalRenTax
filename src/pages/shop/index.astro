@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PRODUCTS, FREE_SAMPLE_URL } from '../../data/products';
+---
+
+<BaseLayout
+  title="The Little Makers Shop"
+  description="Printable charts, activity packs and party kits that go with our crafts — instant downloads, made for busy moms."
+  canonicalPath="/shop/"
+>
+  <p class="crumbs"><a href="/">Home</a> &rsaquo; Shop</p>
+  <h1>The Little Makers Shop</h1>
+  <p>
+    Printables made for busy moms: the charts, activity pages and party kits that go with our
+    crafts. Every product is an instant download — buy it, print it, use it the same day. Our
+    first three printables are ready to download.
+  </p>
+  <div class="cards">
+    {
+      PRODUCTS.map((p) => (
+        <article class="card">
+          <a href={`/shop/${p.slug}/`}>
+            <img class="cardimg" src={p.image} alt={p.imageAlt} width="1344" height="1792" loading="lazy" />
+          </a>
+          <div class="cardbody">
+            <h3>
+              <a href={`/shop/${p.slug}/`}>{p.name}</a>
+            </h3>
+            <p>{p.short}</p>
+            <p>
+              <span class="price">${p.price}</span> &nbsp;<span class="soon">Available now</span>
+            </p>
+            <p>
+              <a href={`/shop/${p.slug}/`}>See what&rsquo;s inside &rarr;</a>
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="note">
+    <p>
+      <b>Try before you buy:</b> the Morning Routine Chart sample is free —{' '}
+      <a href={FREE_SAMPLE_URL}>get the free chart on Gumroad</a>, print it tonight, and see the
+      difference tomorrow morning.
+    </p>
+  </div>
+</BaseLayout>

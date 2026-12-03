@@ -1,0 +1,45 @@
+---
+import { slugOf, articleUrl, categoryName, type Article } from '../utils/posts';
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const url = articleUrl(article);
+const person = data.person ? data.person.charAt(0).toLowerCase() + data.person.slice(1) : '';
+---
+
+<article class="card">
+  {
+    data.hero ? (
+      <a href={url} aria-label="Read the tutorial">
+        <img
+          class="cardimg"
+          src={data.hero}
+          alt={data.heroAlt || data.title}
+          width="1344"
+          height="1792"
+          loading="lazy"
+        />
+      </a>
+    ) : null
+  }
+  <h3><a href={url}>{data.title}</a></h3>
+  <p>
+    {data.age && <span class="tag sun">Ages {data.age}</span>}
+    <span class="tag teal">{categoryName(data.category)}</span>
+    <span class="tag">Published</span>
+  </p>
+  {
+    person && data.problem ? (
+      <p>
+        For {person} &mdash; {data.problem}.
+      </p>
+    ) : null
+  }
+  <p>
+    <a class="btn teal" href={url}>Read the tutorial &rarr;</a>
+  </p>
+</article>

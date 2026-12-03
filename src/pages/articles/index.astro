@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import SearchSection from '../../components/SearchSection.astro';
+import { getPublishedArticles, getAllArticles, searchIndexEntry } from '../../utils/posts';
+
+const published = await getPublishedArticles();
+const all = await getAllArticles();
+const searchIndex = all.map(searchIndexEntry);
+---
+
+<BaseLayout
+  title="Browse all articles"
+  description="Every tutorial on Little Makers, in one place. Pick one and start making."
+  canonicalPath="/articles/"
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <span aria-current="page">All Articles</span>
+  </nav>
+  <section class="hero">
+    <p><span class="eyebrow">All articles</span></p>
+    <h1>Browse all articles</h1>
+    <p>
+      Every tutorial on Little Makers, in one place. All {published.length} are live and full —
+      pick one and start making.
+    </p>
+    <p><a class="btn sun" href="/#categories">Browse by category &rarr;</a></p>
+    <SearchSection
+      index={searchIndex}
+      placeholder={`Search all ${published.length} tutorials — try “Christmas” or “sensory”…`}
+      moreNote={`all ${published.length} are listed on this page below.`}
+      panelClass="search-results"
+    />
+  </section>
+  <h2>Live now — {published.length} full tutorials</h2>
+  <div class="grid">
+    {published.map((article) => <ArticleCard article={article} />)}
+  </div>
+</BaseLayout>

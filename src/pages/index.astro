@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import SearchSection from '../components/SearchSection.astro';
+import { getPublishedArticles, getAllArticles, searchIndexEntry } from '../utils/posts';
+import { CATEGORY_META, CATEGORY_ORDER } from '../utils/categories';
+import { getCollection } from 'astro:content';
+
+const published = await getPublishedArticles();
+const all = await getAllArticles();
+const searchIndex = all.map(searchIndexEntry);
+const latest = published.slice(0, 4);
+
+// Category descriptions come from the categories collection when it exists;
+// otherwise the verbatim live-site copy in CATEGORY_META is used.
+const catEntries = await getCollection('categories');
+const catDescription = (slug: string) => {
+  const entry = catEntries.find((c) => c.data.slug === slug);
+  return entry?.data.description || CATEGORY_META[slug].description;
+};
+const byCategory = (slug: string) => published.filter((a) => a.data.category === slug);
+
+const siteDescription =
+  'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning crafts and seasonal ideas with 5-minute setups and supplies you already have at home.';
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Little Makers',
+      url: 'https://payrentax.me/',
+      logo: 'https://payrentax.me/favicon.svg',
+      description:
+        'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning crafts and seasonal ideas with 5-minute setups.',
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Little Makers',
+      url: 'https://payrentax.me/',
+      publisher: { '@type': 'Organization', name: 'Little Makers' },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Little Makers — Easy Kids Crafts for Busy Moms"
+  description={siteDescription}
+  canonicalPath="/"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgJsonLd)}></script>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p><span class="eyebrow">Little Makers</span></p>
+        <h1>Easy Kids Crafts for Busy Moms</h1>
+        <p>
+          We make crafts <em>with</em> our children &mdash; not for them to do alone &mdash; and
+          every idea here is built for real life: a 5-minute setup, supplies from the pantry or
+          the recycling bin, and no craft-store trip needed.
+        </p>
+        <p>
+          <a class="btn" href="#latest">See the latest crafts</a>
+          <a class="btn paper" href="/articles/">Browse all articles</a>
+        </p>
+      </div>
+      <div>
+        <img
+          class="heroimg"
+          src="/images/home/two-children-smiling-while-painting-at-a-table-w.jpg"
+          alt="Two children smiling while painting at a table"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="search">
+    <h2 class="secttl">Search crafts</h2>
+    <div class="divider"></div>
+    <SearchSection
+      index={searchIndex}
+      placeholder={`Search all ${all.length} topics — try “Christmas” or “sensory”…`}
+      moreNote={`all ${published.length} live tutorials are listed on this page and on <a href="/articles/">All Articles</a>.`}
+    />
+  </section>
+
+  <section class="block">
+    <h2 class="secttl">Where Would You Like to Start?</h2>
+    <div class="divider"></div>
+    <div class="startgrid">
+      {
+        CATEGORY_ORDER.map((slug) => (
+          <a class="catbox" href={`/${slug}/`}>
+            <img src={CATEGORY_META[slug].tileImage} alt={CATEGORY_META[slug].name} />
+            <span>{CATEGORY_META[slug].name}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="block" id="latest">
+    <h2 class="secttl">Latest Posts</h2>
+    <div class="divider"></div>
+    <div class="grid">
+      {latest.map((article) => <ArticleCard article={article} />)}
+    </div>
+    <p class="morewrap"><a class="seemore" href="/articles/">View All Articles &rarr;</a></p>
+  </section>
+
+  {
+    CATEGORY_ORDER.map((slug) => {
+      const items = byCategory(slug).slice(0, 4);
+      if (items.length === 0) return null;
+      return (
+        <section class="block">
+          <h2 class="secttl">{CATEGORY_META[slug].name}</h2>
+          <div class="divider"></div>
+          <p class="catdesc" set:html={catDescription(slug)} />
+          <div class="grid">
+            {items.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+          <p class="morewrap">
+            <a class="seemore" href={`/${slug}/`}>
+              View {CATEGORY_META[slug].name} &rarr;
+            </a>
+          </p>
+        </section>
+      );
+    })
+  }
+
+  <h2 class="sec">The Little Makers Shop</h2>
+  <div class="divi"></div>
+  <p style="text-align:center;max-width:640px;margin:0 auto 18px">
+    Printable charts, activity packs and party kits that go with our crafts — instant downloads,
+    made for busy moms. Our first three printables are ready — routine charts, an activity pack
+    and a party pack.
+  </p>
+  <p style="text-align:center"><a class="btn" href="/shop/">Visit the Shop &rarr;</a></p>
+  <div class="note">
+    <p>
+      <strong>
+        Little Makers is for parents and guardians. Crafts are made together with children &mdash;
+        adult supervision required.
+      </strong>
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,1 @@
+{"compilerOptions":{"types":["@keystatic/core/types"]},"extends":"astro/tsconfigs/strict"}

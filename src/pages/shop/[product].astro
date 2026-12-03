@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PRODUCTS, FREE_SAMPLE_URL } from '../../data/products';
+
+export async function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { product: product.slug },
+    props: { product },
+  }));
+}
+
+const { product: p } = Astro.props;
+---
+
+<BaseLayout
+  title={p.title}
+  description={`${p.name} — $${p.price} instant download printable from Little Makers.`}
+  canonicalPath={`/shop/${p.slug}/`}
+>
+  <p class="crumbs">
+    <a href="/">Home</a> &rsaquo; <a href="/shop/">Shop</a> &rsaquo; {p.title}
+  </p>
+  <h1>{p.title}</h1>
+  <img class="prodhero" src={p.image} alt={p.imageAlt} width="1344" height="1792" />
+  <p style="margin-top:16px">
+    <span class="price">${p.price}</span> &nbsp;<a class="btn" href={p.gumroadUrl}
+      >Buy on Gumroad &rarr;</a
+    >
+  </p>
+  <p>Instant download — both US Letter and A4 PDFs included. Secure checkout on Gumroad.</p>
+  {
+    p.extra === 'free-sample' && (
+      <p>
+        Not sure yet?{' '}
+        <a href={FREE_SAMPLE_URL}>Try the free Morning Routine Chart first &rarr;</a>
+      </p>
+    )
+  }
+  <h2>What&rsquo;s inside</h2>
+  <ul>
+    {p.inside.map((item) => <li>{item}</li>)}
+  </ul>
+  <h2>Details</h2>
+  {
+    p.details.map((d) => (
+      <p>
+        <b>{d.label}:</b> {d.value}
+      </p>
+    ))
+  }
+  <h2>How it works</h2>
+  <p>
+    <b>1. Buy it on Gumroad</b> (our secure checkout) &rarr; <b>2. Download the PDF instantly</b>
+    &rarr; <b>3. Print at home</b> on US Letter or A4 and start the same day. No shipping, no waiting.
+  </p>
+  <h2>Questions</h2>
+  {
+    p.faqs.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))
+  }
+  <p>
+    <a class="btn paper" href="/shop/">&larr; Back to the shop</a>
+  </p>
+</BaseLayout>

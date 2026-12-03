@@ -1,0 +1,148 @@
+---
+/**
+ * Client-side search, ported from the live site.
+ *
+ * Searches the build-time index of ALL topics (published + drafts).
+ * Published matches link to the article; drafts link to their category
+ * as "Coming soon". The on-page cards in every .grid are filtered too.
+ */
+interface SearchEntry {
+  t: string;
+  s: string;
+  c: string;
+  a: string;
+  p: string;
+  pr: string;
+  pub: boolean;
+}
+
+interface Props {
+  index: SearchEntry[];
+  placeholder: string;
+  /** Text after "Showing 12 of N — " (may contain an <a> tag). */
+  moreNote: string;
+  panelClass?: string;
+}
+
+const { index, placeholder, moreNote, panelClass = '' } = Astro.props;
+const CATNAMES: Record<string, string> = {
+  'sensory-play': 'Sensory Play & Screen-Free',
+  'paper-recycled-crafts': 'Paper & Recycled Crafts',
+  'learning-crafts': 'Learning Crafts',
+  'gifts-party-crafts': 'Gifts, Keepsakes & Party',
+  'seasonal-crafts': 'Seasonal & Holiday Crafts',
+};
+---
+
+<form class="art-search" id="searchForm" role="search">
+  <input type="search" id="searchInput" placeholder={placeholder} aria-label="Search crafts" />
+  <button type="submit">Search</button>
+</form>
+<div id="searchResults" class={panelClass} aria-live="polite" hidden></div>
+
+<script define:vars={{ searchIndex: index, catNames: CATNAMES, moreNote }}>
+  (function () {
+    var SEARCH_INDEX = searchIndex;
+    var CATNAMES = catNames;
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function hay(a) {
+      return (a.t + ' ' + a.s + ' ' + (CATNAMES[a.c] || a.c) + ' ' + a.a + ' ' + (a.p || '') + ' ' + (a.pr || '')).toLowerCase();
+    }
+    var form = document.getElementById('searchForm'),
+      input = document.getElementById('searchInput'),
+      panel = document.getElementById('searchResults'),
+      onPage = Array.prototype.slice.call(document.querySelectorAll('.grid .card'));
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var q = input.value.trim();
+      if (!q) {
+        panel.hidden = true;
+        panel.innerHTML = '';
+        onPage.forEach(function (c) {
+          c.style.display = '';
+        });
+        return;
+      }
+      var words = q
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(function (w) {
+          return w;
+        });
+      var onPageN = 0;
+      onPage.forEach(function (c) {
+        var t = (c.textContent || '').toLowerCase();
+        var show = words.every(function (w) {
+          return t.indexOf(w) > -1;
+        });
+        c.style.display = show ? '' : 'none';
+        if (show) onPageN++;
+      });
+      var matches = SEARCH_INDEX.filter(function (a) {
+        var h = hay(a);
+        return words.every(function (w) {
+          return h.indexOf(w) > -1;
+        });
+      });
+      var shown = matches.slice(0, 12);
+      var html =
+        '<h3>' +
+        matches.length +
+        ' matching topic' +
+        (matches.length === 1 ? '' : 's') +
+        ' for &ldquo;' +
+        escHtml(q) +
+        '&rdquo; (' +
+        onPageN +
+        ' on this page)</h3>';
+      if (!matches.length) {
+        html +=
+          '<p>No crafts found for &ldquo;' +
+          escHtml(q) +
+          '&rdquo; — try \u201csensory\u201d, \u201cpaper plate\u201d or \u201cChristmas\u201d. <a href="/articles/">Browse all articles</a></p>';
+      } else {
+        html +=
+          '<ul>' +
+          shown
+            .map(function (a) {
+              var href = a.pub ? '/articles/' + a.s + '/' : '/' + a.c + '/';
+              var tag = a.pub ? '' : ' <span class="small">\u00b7 Coming soon</span>';
+              return (
+                '<li><a href="' +
+                href +
+                '">' +
+                escHtml(a.t) +
+                '</a>' +
+                tag +
+                '<br><span class="small">' +
+                escHtml(CATNAMES[a.c] || a.c) +
+                ' \u00b7 Ages ' +
+                escHtml(a.a) +
+                '</span></li>'
+              );
+            })
+            .join('') +
+          '</ul>';
+        if (matches.length > 12)
+          html += '<p class="small">Showing 12 of ' + matches.length + ' — ' + moreNote + '</p>';
+      }
+      panel.innerHTML = html;
+      panel.hidden = false;
+    });
+    input.addEventListener('input', function () {
+      if (!this.value.trim()) {
+        panel.hidden = true;
+        panel.innerHTML = '';
+        onPage.forEach(function (c) {
+          c.style.display = '';
+        });
+      }
+    });
+  })();
+</script>

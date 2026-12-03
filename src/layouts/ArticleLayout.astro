@@ -1,0 +1,170 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { slugOf, formatDate, categoryName, type Article } from '../utils/posts';
+
+interface Props {
+  article: Article;
+  related: Article[];
+}
+
+const { article, related } = Astro.props;
+const { data } = article;
+const slug = slugOf(article.id);
+const catName = categoryName(data.category);
+const glanceRows: [string, string | undefined][] = [
+  ['Ages', data.glance.ages],
+  ['Setup time', data.glance.setupTime],
+  ['Total play time', data.glance.playTime],
+  ['Mess level', data.glance.messLevel],
+  ['Cost', data.glance.cost],
+  ['Cleanup', data.glance.cleanup],
+];
+const shownGlance = glanceRows.filter(([, v]) => v);
+const faqJsonLd =
+  data.faq.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: data.faq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description || data.title}
+  canonicalPath={`/articles/${slug}/`}
+  image={data.hero ? `https://payrentax.me${data.hero}` : undefined}
+  type="article"
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href={`/${data.category}/`}>{catName}</a> &rsaquo;
+    <span aria-current="page">{data.title}</span>
+  </nav>
+  <section class="hero">
+    <p><span class="eyebrow">{catName}</span></p>
+    <h1>{data.title}</h1>
+    <p>By Hamza Hameed &middot; Updated {formatDate(data.pubDate)}</p>
+    <p>
+      <button class="btn teal" id="saveBtn" type="button">Save</button>
+      <button class="btn paper" id="printBtn" type="button">Print</button>
+      <button class="btn sun" id="shareBtn" type="button">Share</button>
+      <span id="shareMsg" role="status"></span>
+    </p>
+  </section>
+  {
+    data.hero && (
+      <figure class="herofig">
+        <img src={data.hero} alt={data.heroAlt || data.title} width="1344" height="1792" />
+        {data.heroAlt && <figcaption>{data.heroAlt}</figcaption>}
+      </figure>
+    )
+  }
+  {
+    shownGlance.length > 0 && (
+      <div class="note">
+        <h2>At a glance</h2>
+        <ul>
+          {shownGlance.map(([label, value]) => (
+            <li>
+              <strong>{label}:</strong> {value}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  <div class="content">
+    <slot />
+  </div>
+  {
+    data.faq.length > 0 && (
+      <>
+        <h2>Frequently asked questions</h2>
+        {data.faq.map((f) => (
+          <>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </>
+        ))}
+      </>
+    )
+  }
+  {
+    data.pinDescription && (
+      <div class="note">
+        <h2>Pin this</h2>
+        <p>{data.pinDescription}</p>
+      </div>
+    )
+  }
+  {
+    related.length > 0 && (
+      <div class="note">
+        <h2>Related articles</h2>
+        <ul>
+          {related.map((r) => (
+            <li>
+              <a href={`/articles/${slugOf(r.id)}/`}>{r.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    faqJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
+    )
+  }
+  <script define:vars={{ slug }}>
+    (function () {
+      var saveBtn = document.getElementById('saveBtn');
+      function getSaved() {
+        try {
+          return JSON.parse(localStorage.getItem('lm-saved') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+      function render() {
+        saveBtn.textContent = getSaved().indexOf(slug) > -1 ? 'Saved ✓' : 'Save';
+      }
+      saveBtn.addEventListener('click', function () {
+        var s = getSaved();
+        var i = s.indexOf(slug);
+        if (i > -1) {
+          s.splice(i, 1);
+        } else {
+          s.push(slug);
+        }
+        try {
+          localStorage.setItem('lm-saved', JSON.stringify(s));
+        } catch (e) {}
+        render();
+      });
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+      document.getElementById('shareBtn').addEventListener('click', function () {
+        var url = window.location.href;
+        var msg = document.getElementById('shareMsg');
+        function done() {
+          msg.textContent = 'Link copied';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () {
+            msg.textContent = url;
+          });
+        } else {
+          msg.textContent = url;
+        }
+      });
+      render();
+    })();
+  </script>
+</BaseLayout>

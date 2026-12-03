@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getPublishedArticles } from '../utils/posts';
+import { CATEGORY_META, CATEGORY_ORDER, SEASONAL_NOTE } from '../utils/categories';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  return CATEGORY_ORDER.map((slug) => ({ params: { category: slug } }));
+}
+
+const { category } = Astro.params;
+const meta = CATEGORY_META[category];
+const published = await getPublishedArticles();
+const articles = published.filter((a) => a.data.category === category);
+
+// The categories collection is the source of truth for the description
+// when it exists (ported from the live copy); otherwise the verbatim
+// live-site copy in CATEGORY_META is used.
+const catEntries = await getCollection('categories');
+const catEntry = catEntries.find((c) => c.data.slug === category);
+const description = catEntry?.data.description || meta.description;
+const plainDescription = description.replace(/<[^>]+>/g, '');
+let CategoryContent: any = null;
+if (catEntry) {
+  const rendered = await catEntry.render();
+  CategoryContent = rendered.Content;
+}
+---
+
+<BaseLayout
+  title={meta.name}
+  description={plainDescription}
+  canonicalPath={`/${category}/`}
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo; <span aria-current="page">{meta.name}</span>
+  </nav>
+  <section class="hero">
+    <p><span class="eyebrow">{meta.eyebrow}</span></p>
+    <h1>{meta.name}</h1>
+    <p set:html={description} />
+    {
+      category === 'seasonal-crafts' && !catEntry && (
+        <div class="note">
+          <p set:html={SEASONAL_NOTE} />
+        </div>
+      )
+    }
+  </section>
+  {CategoryContent && <CategoryContent />}
+  <div class="grid">
+    {articles.map((article) => <ArticleCard article={article} />)}
+  </div>
+</BaseLayout>

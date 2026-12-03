@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://payrentax.me/sitemap.xml

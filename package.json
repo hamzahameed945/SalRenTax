@@ -1,12 +1,1 @@
-{
-  "name": "little-makers",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "deploy": "npm run build && wrangler deploy"
-  },
-  "devDependencies": {
-    "wrangler": "^4.134.0"
-  }
-}
+{"dependencies":{"@astrojs/cloudflare":"^11.2.0","@astrojs/mdx":"^3.1.7","@astrojs/react":"^3.6.2","@astrojs/sitemap":"3.2.1","@keystatic/astro":"^5.0.0","@keystatic/core":"^0.5.35","astro":"^4.16.1","react":"^18.3.1","react-dom":"^18.3.1"},"description":"Little Makers — Easy Kids Crafts for Busy Moms. Astro + Keystatic, Cloudflare Pages.","devDependencies":{"typescript":"^5.0.0"},"name":"little-makers","private":true,"scripts":{"astro":"astro","build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}
