@@ -7,6 +7,7 @@ interface Props {
   canonicalPath?: string;
   image?: string;
   type?: 'website' | 'article';
+  breadcrumbs?: { name: string; url: string }[];
 }
 
 const {
@@ -15,7 +16,47 @@ const {
   canonicalPath = '/',
   image = 'https://payrentax.me/images/home/two-children-smiling-while-painting-at-a-table-w.jpg',
   type = 'website',
+  breadcrumbs,
 } = Astro.props;
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Little Makers',
+  url: 'https://payrentax.me/',
+  logo: 'https://payrentax.me/favicon.svg',
+  description:
+    'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning crafts and seasonal ideas with 5-minute setups.',
+};
+const crumbItems =
+  breadcrumbs ??
+  (canonicalPath === '/'
+    ? null
+    : [
+        { name: 'Home', url: '/' },
+        ...canonicalPath
+          .split('/')
+          .filter(Boolean)
+          .map((seg, i, arr) => ({
+            name:
+              i === arr.length - 1
+                ? title
+                : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+            url: '/' + arr.slice(0, i + 1).join('/') + '/',
+          })),
+      ]);
+const breadcrumbJsonLd = crumbItems
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbItems.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `https://payrentax.me${c.url}`,
+      })),
+    }
+  : null;
 
 const canonical = `https://payrentax.me${canonicalPath}`;
 const fullTitle = title === 'Little Makers' ? title : `${title} — Little Makers`;
@@ -43,6 +84,12 @@ const fullTitle = title === 'Little Makers' ? title : `${title} — Little Maker
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="theme-color" content="#FBF5E9" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)}></script>
+    {
+      breadcrumbJsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)}></script>
+      )
+    }
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -130,7 +177,6 @@ const fullTitle = title === 'Little Makers' ? title : `${title} — Little Maker
             <a href="/shop/">Shop</a>
             <a href="/about/">About</a>
             <a href="/contact/">Contact</a>
-            <a href="/keystatic">Admin</a>
           </nav>
           <nav aria-label="Trust and legal">
             <h3>Trust &amp; Legal</h3>
@@ -138,6 +184,7 @@ const fullTitle = title === 'Little Makers' ? title : `${title} — Little Maker
             <a href="/terms-of-service/">Terms of Service</a>
             <a href="/disclaimer/">Disclaimer</a>
             <a href="/dmca/">DMCA</a>
+            <a href="/editorial-policy/">Editorial Policy</a>
           </nav>
         </div>
         <div class="fbar"><p>&copy; 2026 Little Makers</p></div>

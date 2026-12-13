@@ -20,6 +20,18 @@ const glanceRows: [string, string | undefined][] = [
   ['Cleanup', data.glance.cleanup],
 ];
 const shownGlance = glanceRows.filter(([, v]) => v);
+const blogPostingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description || data.title,
+  image: data.hero ? `https://payrentax.me${data.hero}` : undefined,
+  datePublished: new Date(data.pubDate).toISOString(),
+  dateModified: new Date(data.updatedDate || data.pubDate).toISOString(),
+  author: { '@type': 'Person', name: 'Hamza Hameed', url: 'https://payrentax.me/about/' },
+  publisher: { '@type': 'Organization', name: 'Little Makers', url: 'https://payrentax.me/' },
+  mainEntityOfPage: `https://payrentax.me/articles/${slug}/`,
+};
 const faqJsonLd =
   data.faq.length > 0
     ? {
@@ -40,6 +52,11 @@ const faqJsonLd =
   canonicalPath={`/articles/${slug}/`}
   image={data.hero ? `https://payrentax.me${data.hero}` : undefined}
   type="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: catName, url: `/${data.category}/` },
+    { name: data.title, url: `/articles/${slug}/` },
+  ]}
 >
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a> &rsaquo; <a href={`/${data.category}/`}>{catName}</a> &rsaquo;
@@ -116,6 +133,7 @@ const faqJsonLd =
       </div>
     )
   }
+  <script type="application/ld+json" set:html={JSON.stringify(blogPostingJsonLd)}></script>
   {
     faqJsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>

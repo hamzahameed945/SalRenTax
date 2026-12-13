@@ -50,6 +50,6 @@ if (catEntry) {
   </section>
   {CategoryContent && <CategoryContent />}
   <div class="grid">
-    {articles.map((article) => <ArticleCard article={article} />)}
+    {articles.map((article) => <ArticleCard article={article} headingLevel={2} />)}
   </div>
 </BaseLayout>

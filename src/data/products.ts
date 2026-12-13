@@ -11,6 +11,7 @@ export interface Product {
   image: string;
   imageAlt: string;
   short: string;
+  metaDescription?: string;
   intro: string;
   inside: string[];
   details: { label: string; value: string }[];
@@ -23,6 +24,8 @@ export const FREE_SAMPLE_URL = 'https://getdigitalnest.gumroad.com/l/ljxbn';
 export const PRODUCTS: Product[] = [
   {
     slug: 'kids-routine-chore-chart-bundle',
+    metaDescription:
+      'Kids Routine & Chore Chart Bundle — $9 printable with 22 morning, after-school and bedtime charts for ages 3-8. US Letter and A4, instant download.',
     name: 'Kids Routine & Chore Chart Bundle',
     title: 'Kids Routine & Chore Chart Bundle',
     price: 9,
@@ -67,6 +70,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'preschool-activity-pack',
+    metaDescription:
+      'Preschool Activity Pack — $10 printable with 62 pages of tracing, cutting, counting and matching activities for ages 3-5. Instant PDF download.',
     name: 'Preschool Activity Pack',
     title: 'Preschool Activity Pack — Screen-Free Printables for Ages 3–6',
     price: 10,
@@ -109,6 +114,8 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'birthday-party-printables-pack',
+    metaDescription:
+      'Birthday Party Printables Pack — $8 editable party kit with invitations, banners, labels and games in two colourways. Instant download, print at home.',
     name: 'Birthday Party Printables Pack',
     title: 'Birthday Party Printables Pack',
     price: 8,

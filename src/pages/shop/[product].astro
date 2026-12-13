@@ -10,13 +10,29 @@ export async function getStaticPaths() {
 }
 
 const { product: p } = Astro.props;
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  description: p.metaDescription ?? p.short,
+  image: `https://payrentax.me${p.image}`,
+  brand: { '@type': 'Organization', name: 'Little Makers' },
+  offers: {
+    '@type': 'Offer',
+    price: p.price,
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: p.gumroadUrl,
+  },
+};
 ---
 
 <BaseLayout
   title={p.title}
-  description={`${p.name} — $${p.price} instant download printable from Little Makers.`}
+  description={p.metaDescription ?? `${p.name} — $${p.price} instant download printable from Little Makers.`}
   canonicalPath={`/shop/${p.slug}/`}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productJsonLd)}></script>
   <p class="crumbs">
     <a href="/">Home</a> &rsaquo; <a href="/shop/">Shop</a> &rsaquo; {p.title}
   </p>

@@ -21,30 +21,18 @@ const catDescription = (slug: string) => {
 const byCategory = (slug: string) => published.filter((a) => a.data.category === slug);
 
 const siteDescription =
-  'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning crafts and seasonal ideas with 5-minute setups and supplies you already have at home.';
+  'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning and seasonal ideas with 5-minute setups and supplies already at home.';
 const orgJsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      name: 'Little Makers',
-      url: 'https://payrentax.me/',
-      logo: 'https://payrentax.me/favicon.svg',
-      description:
-        'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning crafts and seasonal ideas with 5-minute setups.',
-    },
-    {
-      '@type': 'WebSite',
-      name: 'Little Makers',
-      url: 'https://payrentax.me/',
-      publisher: { '@type': 'Organization', name: 'Little Makers' },
-    },
-  ],
+  '@type': 'WebSite',
+  name: 'Little Makers',
+  url: 'https://payrentax.me/',
+  publisher: { '@type': 'Organization', name: 'Little Makers' },
 };
 ---
 
 <BaseLayout
-  title="Little Makers — Easy Kids Crafts for Busy Moms"
+  title="Easy Kids Crafts for Busy Moms"
   description={siteDescription}
   canonicalPath="/"
 >

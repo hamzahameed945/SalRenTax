@@ -5,7 +5,7 @@ import { PRODUCTS, FREE_SAMPLE_URL } from '../../data/products';
 
 <BaseLayout
   title="The Little Makers Shop"
-  description="Printable charts, activity packs and party kits that go with our crafts — instant downloads, made for busy moms."
+  description="Printable charts, activity packs and party kits that go with our crafts — instant PDF downloads in US Letter and A4, made for busy moms."
   canonicalPath="/shop/"
 >
   <p class="crumbs"><a href="/">Home</a> &rsaquo; Shop</p>
@@ -23,9 +23,9 @@ import { PRODUCTS, FREE_SAMPLE_URL } from '../../data/products';
             <img class="cardimg" src={p.image} alt={p.imageAlt} width="1344" height="1792" loading="lazy" />
           </a>
           <div class="cardbody">
-            <h3>
+            <h2>
               <a href={`/shop/${p.slug}/`}>{p.name}</a>
-            </h3>
+            </h2>
             <p>{p.short}</p>
             <p>
               <span class="price">${p.price}</span> &nbsp;<span class="soon">Available now</span>

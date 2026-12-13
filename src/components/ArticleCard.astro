@@ -3,9 +3,11 @@ import { slugOf, articleUrl, categoryName, type Article } from '../utils/posts';
 
 interface Props {
   article: Article;
+  headingLevel?: 2 | 3;
 }
 
-const { article } = Astro.props;
+const { article, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const { data } = article;
 const url = articleUrl(article);
 const person = data.person ? data.person.charAt(0).toLowerCase() + data.person.slice(1) : '';
@@ -26,7 +28,7 @@ const person = data.person ? data.person.charAt(0).toLowerCase() + data.person.s
       </a>
     ) : null
   }
-  <h3><a href={url}>{data.title}</a></h3>
+  <Heading><a href={url}>{data.title}</a></Heading>
   <p>
     {data.age && <span class="tag sun">Ages {data.age}</span>}
     <span class="tag teal">{categoryName(data.category)}</span>
