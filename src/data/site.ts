@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://payrentax.me',
   description:
     'PromptWala is a free gallery of viral AI image prompts for Gemini, Nano Banana, Midjourney and ChatGPT. Browse portrait, couple, saree, cinematic and anime prompts with sample images — copy any prompt in one click.',
-  email: 'dean23fg98@gmail.com',
+  email: 'dreamharbor18@gmail.com',
   operator: 'Hamza Hameed',
 };
 
