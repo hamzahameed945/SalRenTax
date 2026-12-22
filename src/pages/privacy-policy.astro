@@ -1,35 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
 ---
 
-<BaseLayout title="Privacy Policy" description="Privacy Policy for Little Makers: what we collect when you subscribe or contact us, how cookies and analytics are used, and your choices." canonicalPath="/privacy-policy/">
-<div class="note"><p><strong>Little Makers is published on payrentax.me and operated by Hamza Hameed.</strong></p><p>Last updated: 17 December 2026</p><p>Contact: <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a></p></div>
-<section class="legal"><h1>Privacy Policy</h1>
-<p>This Privacy Policy describes how Little Makers (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects, uses, and shares information when you visit payrentax.me (the &ldquo;Site&rdquo;). By using the Site, you agree to the collection and use of information in accordance with this policy.</p>
-<h2>Information We Collect</h2><ul>
-<li><strong>Usage data:</strong> pages visited, time spent on the Site, browser type, device type, and approximate location, collected automatically through analytics tools.</li>
-<li><strong>Cookies and tracking technologies:</strong> small data files stored on your device to help us understand how visitors use the Site and to support advertising.</li>
-<li><strong>Information you provide directly:</strong> such as your name and email address if you contact us through the Site.</li></ul>
-<h2>How We Use Information</h2><ul>
-<li>To operate, maintain, and improve the Site</li>
-<li>To understand how visitors use our content</li>
-<li>To respond to inquiries sent through our contact page</li>
-<li>To display relevant advertising</li></ul>
-<h2>Cookies</h2>
-<p>We use cookies and similar tracking technologies, including those from third party services such as Google Analytics and advertising networks, to monitor activity on the Site and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, some parts of the Site may not function properly without cookies.</p>
-<h2>Third Party Advertising and Analytics</h2>
-<p>We may use third party advertising companies, including Google AdSense and other ad networks, to serve ads when you visit the Site. These companies may use information about your visits to this and other websites in order to provide advertisements about goods and services of interest to you. This Site may also participate in affiliate marketing programs, which means we may earn a commission from qualifying purchases made through links on the Site, at no extra cost to you.</p>
-<p>We also use Pinterest tracking tags and similar tools to measure engagement and the performance of pins linking back to our content.</p>
-<h2>Google AdSense and DART Cookie</h2>
-<p>Google, as a third party vendor, uses cookies to serve ads on this Site. Google&rsquo;s use of the DART cookie enables it to serve ads to our visitors based on their visit to this Site and other sites on the Internet. Users may opt out of the use of the DART cookie by visiting Google&rsquo;s advertising and content network privacy policy.</p>
-<h2>Mediavine Advertising Privacy Notice</h2>
-<p>When Mediavine ads run on this Site, Mediavine and its advertising partners may collect and use information about your visit, including through cookies and similar technologies, to serve personalised advertising. This section applies when Mediavine ads are running on the Site. You can learn more about Mediavine&rsquo;s data practices and your choices in Mediavine&rsquo;s privacy policy, linked from the ads served on the Site.</p>
-<h2>Children&rsquo;s Privacy</h2>
-<p>Our Site is for parents and guardians, and is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. Our kids craft projects are for parents and guardians to do <em>with</em> children &mdash; children should not use the Site or submit information on their own. If you believe a child under 13 has provided personal information to us, please contact us through our <a href="/contact/">Contact page</a> and we will remove it.</p>
-<h2>Your Choices</h2>
-<p>You may disable cookies through your browser settings and opt out of personalised advertising through your ad settings on services such as Google. These changes may affect how the Site functions.</p>
-<h2>Changes to This Policy</h2>
-<p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
-<h2>Contact Us</h2>
-<p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:[email protected]">[email protected]</a> or visit our <a href="/contact/">Contact page</a>.</p></section>
+<BaseLayout
+  title="Privacy Policy"
+  description="PromptWala privacy policy — what data we collect, how Google AdSense and third-party cookies work on this site, and how to opt out of personalised advertising."
+  path="/privacy-policy/"
+>
+  <article class="prose">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: 22 December 2026</p>
+    <p>
+      This Privacy Policy explains what information PromptWala ({SITE.url}) collects when you visit our
+      website, how it is used, and the choices you have. PromptWala is operated by {SITE.operator}. If you
+      have any question about this policy, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+
+    <h2>Information we collect</h2>
+    <p>
+      PromptWala is a free content website. You do not need an account to browse or copy prompts, and we do
+      not ask you to upload photos or personal files. We collect only the following:
+    </p>
+    <ul>
+      <li><strong>Log data</strong> — like most websites, our hosting provider automatically records standard server logs such as IP address, browser type, pages visited and time of visit. This is used for security and to understand which pages are popular.</li>
+      <li><strong>Email correspondence</strong> — if you email us, we keep your message and email address so we can reply.</li>
+      <li><strong>Cookies</strong> — small text files stored by your browser, described below.</li>
+    </ul>
+    <p>We do not sell your personal data.</p>
+
+    <h2>Advertising and cookies (Google AdSense)</h2>
+    <p>
+      PromptWala displays advertisements served by Google AdSense and possibly other third-party advertising
+      partners. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to
+      this website or other websites. Google's use of advertising cookies enables it and its partners to
+      serve ads to you based on your visit to our site and/or other sites on the Internet.
+    </p>
+    <p>
+      You may opt out of personalised advertising by visiting
+      <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>.
+      You can also opt out of third-party vendors' use of cookies for personalised advertising by visiting
+      <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info</a>.
+      Most browsers also let you block or delete cookies in their settings; note that some site features may
+      work differently if cookies are disabled.
+    </p>
+    <p>
+      If you are in the European Economic Area, the United Kingdom or Switzerland, ads are shown in line
+      with Google's EU user consent policy, and you may be asked for consent before personalised ads or
+      cookies are used.
+    </p>
+
+    <h2>Analytics</h2>
+    <p>
+      We may use privacy-respecting analytics provided by our hosting platform and/or Google Analytics to
+      understand aggregate traffic — for example, which prompt categories are most viewed. Analytics data is
+      aggregated and is not used to identify individual visitors.
+    </p>
+
+    <h2>Third-party links</h2>
+    <p>
+      Our pages may link to external websites (for example, AI tools such as Gemini or Midjourney). We are
+      not responsible for the privacy practices or content of those websites. Please review their privacy
+      policies when you visit them.
+    </p>
+
+    <h2>Children's privacy</h2>
+    <p>
+      PromptWala is intended for a general audience and is not directed at children under 13. We do not
+      knowingly collect personal information from children. If you believe a child has provided us personal
+      information, contact us and we will delete it.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Depending on where you live (for example under GDPR in Europe or CCPA in California), you may have the
+      right to access, correct or delete personal data we hold about you, and to object to certain
+      processing. To exercise any of these rights, email us at
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. The "Last updated" date at the top of this page
+      shows when it last changed. Continued use of the site after a change means you accept the updated
+      policy.
+    </p>
+  </article>
+</BaseLayout>
 </BaseLayout>

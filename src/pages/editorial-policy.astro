@@ -1,22 +1,69 @@
 ---
-// Editorial policy verified 17 Dec 2026: founder Hamza Hameed, ages 2 to 8.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
 ---
 
-<BaseLayout title="Editorial Policy" description="How Little Makers researches, writes and corrects its kids crafts: made with our children, safety-flagged, original, and never a fake test." canonicalPath="/editorial-policy/">
-<section class="hero"><p><span class="eyebrow">Our standard</span></p><h1>Editorial Policy</h1>
-<p>Little Makers is an original kids crafts site founded by Hamza Hameed. We make crafts <em>with</em> our children &mdash; not for them to do alone &mdash; and this page states how our crafts are chosen, written and corrected, and what we will and will not claim.</p></section>
-<section class="block"><h2>What we publish</h2>
-<p>Kids crafts for parents and guardians of children aged 2 to 8, across five categories: <a href="/sensory-play/">Sensory Play &amp; Screen-Free</a>, <a href="/paper-recycled-crafts/">Paper &amp; Recycled Crafts</a>, <a href="/learning-crafts/">Learning Crafts</a>, <a href="/gifts-party-crafts/">Gifts, Keepsakes &amp; Party</a>, and <a href="/seasonal-crafts/">Seasonal &amp; Holiday Crafts</a>. The categories are about what you need the craft <em>for</em>; age and material are tags you can filter by. Every idea here is built for real life: a 5-minute setup, supplies from the pantry or the recycling bin, and no craft-store trip needed.</p>
-<h2>How our crafts are written</h2>
-<p>Every craft is written for its own idea, in its own words &mdash; we do not reuse another site&rsquo;s text, and we do not copy instructions from elsewhere. Each guide states what you need, how to set it up, and how long it takes, before the first step. We write from making crafts with our own children and from standard craft practice; we do not claim a formal test, a lab result, or a classroom trial we did not run.</p>
-<h2>Safety comes first</h2>
-<p>Crafts on this site are made <em>together</em> with children &mdash; adult supervision is required at all times. We flag small parts, scissors, hot glue, and taste-safe choices in the guide, and we say when a craft is not suitable for a younger child. Choose taste-safe materials for toddlers who may put things in their mouths, and check for allergies before using food-based materials such as flour, rice, or paint. The full safety and liability wording is on our <a href="/disclaimer/">Disclaimer</a> page.</p>
-<h2>Independence</h2>
-<p>Our shop sells our own printable packs, made by us. When a post mentions one of our products, we say so. We do not accept payment to recommend a craft supply or a brand, and no guide is written to favour an advertiser. Advertising and affiliate disclosure lives on our <a href="/disclaimer/">Disclaimer</a> page.</p>
-<h2>Corrections</h2>
-<p>Found a step that does not work as written, a supply list that misses something, or a safety flag we should have added? Email <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a> or <a href="/contact/">get in touch</a>. Corrections are checked and the guide is updated openly.</p>
-<h2>Who writes it</h2>
-<p>Little Makers was founded by <strong>Hamza Hameed</strong>, a frontend developer from Karachi, Pakistan. Read the full story on our <a href="/about/">About</a> page.</p>
-<p><a class="btn" href="/sensory-play/">Start with sensory play</a></p></section>
+<BaseLayout
+  title="Editorial Policy"
+  description="How PromptWala creates and reviews its AI image prompts — original writing, AI-generated sample images, testing before publication, and how we handle corrections."
+  path="/editorial-policy/"
+>
+  <article class="prose">
+    <h1>Editorial Policy</h1>
+    <p class="meta">Last updated: 22 December 2026</p>
+    <p>
+      This page explains how content on PromptWala is created, reviewed and corrected, so readers know
+      exactly what they are looking at.
+    </p>
+
+    <h2>Original prompts</h2>
+    <p>
+      Every prompt published on PromptWala is written by our team in our own words. We take inspiration from
+      photo styles that are popular online — a royal saree portrait, a cinematic night scene — but we do not
+      copy prompt text from other websites, social media posts or paid products. If you believe a prompt here
+      matches your own copyrighted text, contact us through our <a href="/dmca/">DMCA page</a>.
+    </p>
+
+    <h2>AI-generated sample images</h2>
+    <p>
+      Each prompt is illustrated with a sample image generated using AI image tools, created from the style
+      the prompt describes. These images are labelled as AI-generated across the site. They do not depict
+      real people, and they are demonstrations of style — not promises of an identical result.
+    </p>
+
+    <h2>Testing before publication</h2>
+    <p>
+      Before a prompt is published, we check that it is complete and usable: the subject, outfit, setting,
+      lighting and quality instructions must all be present, the recommended AI model must match the prompt
+      style, and the usage steps must be accurate for that tool. Prompts that produce unsafe or low-quality
+      results are not published.
+    </p>
+
+    <h2>Family-safe standards</h2>
+    <p>
+      PromptWala is a general-audience site. We publish only modest, family-safe prompt styles: no adult
+      content, no impersonation of real people or celebrities, and no prompts designed to deceive. Kids and
+      family prompts are wholesome and fully clothed.
+    </p>
+
+    <h2>Guides and accuracy</h2>
+    <p>
+      Our blog guides are written from hands-on use of the tools we cover. We do not publish invented
+      statistics, fake reviews or income claims. When an AI tool changes its interface or rules, we update
+      the affected guide.
+    </p>
+
+    <h2>Corrections</h2>
+    <p>
+      If you find an error — a broken prompt, an outdated step, a wrong claim — email
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We review correction requests and update the page
+      where needed.
+    </p>
+
+    <h2>Advertising independence</h2>
+    <p>
+      PromptWala is supported by third-party advertising. Advertisers do not influence which prompts or
+      guides we publish, and sponsored content, if ever published, would be clearly labelled.
+    </p>
+  </article>
 </BaseLayout>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { BLOG_POSTS, type BlogPost } from '../../data/blog';
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props { post: BlogPost }
+const { post } = Astro.props;
+const others = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: { '@type': 'Person', name: SITE.operator },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    mainEntityOfPage: `${SITE.url}/blog/${post.slug}/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE.url}/blog/${post.slug}/` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={post.title} description={post.description} path={`/blog/${post.slug}/`} ogType="article" schema={schema}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/blog/">Blog</a> › {post.title}
+    </nav>
+    <article class="prose" style="padding-left:0;padding-right:0;">
+      <h1>{post.title}</h1>
+      <p class="meta">By {SITE.operator} · {post.date}</p>
+      {post.body.map((block) =>
+        block.startsWith('## ') ? <h2>{block.slice(3)}</h2> : <p>{block}</p>,
+      )}
+    </article>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>More Guides</h2>
+        <a href="/blog/">All articles →</a>
+      </div>
+      <div class="blog-grid">
+        {others.map((other) => (
+          <article class="blog-card">
+            <h3><a href={`/blog/${other.slug}/`}>{other.title}</a></h3>
+            <p>{other.description}</p>
+            <a class="more" href={`/blog/${other.slug}/`}>Read guide →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

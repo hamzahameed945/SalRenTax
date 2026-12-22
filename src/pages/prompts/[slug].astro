@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PromptCard from '../../components/PromptCard.astro';
+import { SITE, categoryBySlug } from '../../data/site';
+import { PROMPTS, type PromptItem } from '../../data/prompts';
+
+export function getStaticPaths() {
+  return PROMPTS.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props { item: PromptItem }
+const { item } = Astro.props;
+const category = categoryBySlug(item.category);
+const related = PROMPTS.filter((p) => p.category === item.category && p.slug !== item.slug).slice(0, 4);
+const moreRelated = related.length < 4
+  ? [...related, ...PROMPTS.filter((p) => p.model === item.model && p.slug !== item.slug && !related.includes(p))].slice(0, 4)
+  : related;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: category.name, item: `${SITE.url}/category/${category.slug}/` },
+      { '@type': 'ListItem', position: 3, name: item.title, item: `${SITE.url}/prompts/${item.slug}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    name: item.title,
+    description: item.description,
+    contentUrl: `${SITE.url}${item.image}`,
+    datePublished: item.date,
+  },
+];
+---
+
+<BaseLayout
+  title={item.title}
+  description={item.description}
+  path={`/prompts/${item.slug}/`}
+  ogImage={item.image}
+  ogType="article"
+  schema={schema}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href={`/category/${category.slug}/`}>{category.name}</a> › {item.title}
+    </nav>
+
+    <article class="detail">
+      <div class="detail-img">
+        <img src={item.image} alt={`${item.title} — AI generated sample image`} width="800" height="1000" loading="eager" decoding="async" />
+      </div>
+      <div>
+        <div class="badges">
+          <a class="badge" href={`/category/${category.slug}/`}>{category.name}</a>
+          <span class="badge model">Best for {item.model}</span>
+        </div>
+        <h1>{item.title}</h1>
+        <p class="lead">{item.description}</p>
+
+        <div class="prompt-box">
+          <p class="prompt-text" id="mainPrompt">{item.prompt}</p>
+          <button class="btn btn-primary" type="button" data-copy-target="mainPrompt" style="width:100%;">Copy Prompt</button>
+        </div>
+
+        <h2>How to Use This Prompt</h2>
+        <ol class="steps">
+          {item.howTo.map((step) => <li>{step}</li>)}
+        </ol>
+
+        <p class="lead" style="font-size:0.92rem;">
+          Sample image above is AI-generated to show the style. Your result will vary with your photo and
+          the AI model you use. This prompt is free for personal use — see our
+          <a href="/terms-of-service/" style="color:var(--accent-2);text-decoration:underline;">Terms of Service</a>.
+        </p>
+
+        <div class="badges">
+          {item.tags.map((tag) => <span class="badge">#{tag}</span>)}
+        </div>
+      </div>
+    </article>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Related Prompts</h2>
+        <a href={`/category/${category.slug}/`}>More {category.name} →</a>
+      </div>
+      <div class="grid">
+        {moreRelated.map((rel) => <PromptCard item={rel} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

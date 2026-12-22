@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BLOG_POSTS } from '../../data/blog';
+---
+
+<BaseLayout
+  title="AI Prompt Guides & Tips"
+  description="Guides and tips for AI image prompts — how to use Gemini and Nano Banana photo editing, write better portrait prompts, and follow viral AI photo trends."
+  path="/blog/"
+>
+  <div class="wrap">
+    <section class="hero" style="padding-top:36px;">
+      <h1>AI Prompt <span class="grad">Guides & Tips</span></h1>
+      <p>Learn how to get the best results from AI image prompts — Gemini, Nano Banana, Midjourney and ChatGPT.</p>
+    </section>
+    <section class="section">
+      <div class="blog-grid">
+        {BLOG_POSTS.map((post) => (
+          <article class="blog-card">
+            <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+            <p>{post.description}</p>
+            <a class="more" href={`/blog/${post.slug}/`}>Read guide →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

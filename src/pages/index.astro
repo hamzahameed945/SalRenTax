@@ -1,140 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import SearchSection from '../components/SearchSection.astro';
-import { getPublishedArticles, getAllArticles, searchIndexEntry } from '../utils/posts';
-import { CATEGORY_META, CATEGORY_ORDER } from '../utils/categories';
-import { getCollection } from 'astro:content';
+import PromptCard from '../components/PromptCard.astro';
+import { SITE, CATEGORIES } from '../data/site';
+import { PROMPTS } from '../data/prompts';
+import { BLOG_POSTS } from '../data/blog';
 
-const published = await getPublishedArticles();
-const all = await getAllArticles();
-const searchIndex = all.map(searchIndexEntry);
-const latest = published.slice(0, 4);
-
-// Category descriptions come from the categories collection when it exists;
-// otherwise the verbatim live-site copy in CATEGORY_META is used.
-const catEntries = await getCollection('categories');
-const catDescription = (slug: string) => {
-  const entry = catEntries.find((c) => c.data.slug === slug);
-  return entry?.data.description || CATEGORY_META[slug].description;
-};
-const byCategory = (slug: string) => published.filter((a) => a.data.category === slug);
-
-const siteDescription =
-  'Easy kids crafts for busy moms — sensory play, paper & recycled crafts, learning and seasonal ideas with 5-minute setups and supplies already at home.';
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Little Makers',
-  url: 'https://payrentax.me/',
-  publisher: { '@type': 'Organization', name: 'Little Makers' },
-};
+const latest = [...PROMPTS].slice(0, 24);
+const featured = PROMPTS.filter((p) =>
+  ['royal-red-saree-portrait-gemini', 'sunset-beach-couple-walk-gemini', 'pixar-style-character-gemini', 'black-suit-attitude-gemini'].includes(p.slug),
+);
 ---
 
 <BaseLayout
-  title="Easy Kids Crafts for Busy Moms"
-  description={siteDescription}
-  canonicalPath="/"
+  title="PromptWala — Free Viral AI Image Prompts for Gemini, Nano Banana & Midjourney"
+  description={SITE.description}
+  path="/"
+  ogImage={featured[0]?.image}
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgJsonLd)}></script>
-
-  <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <p><span class="eyebrow">Little Makers</span></p>
-        <h1>Easy Kids Crafts for Busy Moms</h1>
-        <p>
-          We make crafts <em>with</em> our children &mdash; not for them to do alone &mdash; and
-          every idea here is built for real life: a 5-minute setup, supplies from the pantry or
-          the recycling bin, and no craft-store trip needed.
-        </p>
-        <p>
-          <a class="btn" href="#latest">See the latest crafts</a>
-          <a class="btn paper" href="/articles/">Browse all articles</a>
-        </p>
-      </div>
-      <div>
-        <img
-          class="heroimg"
-          src="/images/home/two-children-smiling-while-painting-at-a-table-w.jpg"
-          alt="Two children smiling while painting at a table"
-        />
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="search">
-    <h2 class="secttl">Search crafts</h2>
-    <div class="divider"></div>
-    <SearchSection
-      index={searchIndex}
-      placeholder={`Search all ${all.length} topics — try “Christmas” or “sensory”…`}
-      moreNote={`all ${published.length} live tutorials are listed on this page and on <a href="/articles/">All Articles</a>.`}
-    />
-  </section>
-
-  <section class="block">
-    <h2 class="secttl">Where Would You Like to Start?</h2>
-    <div class="divider"></div>
-    <div class="startgrid">
-      {
-        CATEGORY_ORDER.map((slug) => (
-          <a class="catbox" href={`/${slug}/`}>
-            <img src={CATEGORY_META[slug].tileImage} alt={CATEGORY_META[slug].name} />
-            <span>{CATEGORY_META[slug].name}</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="block" id="latest">
-    <h2 class="secttl">Latest Posts</h2>
-    <div class="divider"></div>
-    <div class="grid">
-      {latest.map((article) => <ArticleCard article={article} />)}
-    </div>
-    <p class="morewrap"><a class="seemore" href="/articles/">View All Articles &rarr;</a></p>
-  </section>
-
-  {
-    CATEGORY_ORDER.map((slug) => {
-      const items = byCategory(slug).slice(0, 4);
-      if (items.length === 0) return null;
-      return (
-        <section class="block">
-          <h2 class="secttl">{CATEGORY_META[slug].name}</h2>
-          <div class="divider"></div>
-          <p class="catdesc" set:html={catDescription(slug)} />
-          <div class="grid">
-            {items.map((article) => (
-              <ArticleCard article={article} />
-            ))}
-          </div>
-          <p class="morewrap">
-            <a class="seemore" href={`/${slug}/`}>
-              View {CATEGORY_META[slug].name} &rarr;
-            </a>
-          </p>
-        </section>
-      );
-    })
-  }
-
-  <h2 class="sec">The Little Makers Shop</h2>
-  <div class="divi"></div>
-  <p style="text-align:center;max-width:640px;margin:0 auto 18px">
-    Printable charts, activity packs and party kits that go with our crafts — instant downloads,
-    made for busy moms. Our first three printables are ready — routine charts, an activity pack
-    and a party pack.
-  </p>
-  <p style="text-align:center"><a class="btn" href="/shop/">Visit the Shop &rarr;</a></p>
-  <div class="note">
+  <section class="hero wrap">
+    <h1>Free Viral <span class="grad">AI Image Prompts</span><br />with Sample Images</h1>
     <p>
-      <strong>
-        Little Makers is for parents and guardians. Crafts are made together with children &mdash;
-        adult supervision required.
-      </strong>
+      Browse ready-to-copy prompts for Gemini, Nano Banana, Midjourney and ChatGPT — portrait, couple,
+      saree, cinematic, anime and DP styles. See the sample image, copy the prompt, create your photo.
     </p>
-  </div>
+    <div class="search-box">
+      <input id="promptSearch" type="search" placeholder="Search prompts… e.g. saree, couple, anime, DP" aria-label="Search prompts" />
+    </div>
+    <nav class="chips" aria-label="Prompt categories">
+      <a class="chip active" href="/">All Prompts</a>
+      {CATEGORIES.map((c) => <a class="chip" href={`/category/${c.slug}/`}>{c.name}</a>)}
+    </nav>
+  </section>
+
+  <section class="section wrap" id="latest">
+    <div class="section-head">
+      <h2>Latest AI Prompts</h2>
+      <span class="lead">{PROMPTS.length} free prompts</span>
+    </div>
+    <div class="grid">
+      {latest.map((item, i) => <PromptCard item={item} eager={i < 4} />)}
+    </div>
+    <p class="no-results hidden" id="noResults">No prompts match your search. Try “saree”, “couple” or “anime”.</p>
+  </section>
+
+  <section class="section wrap" id="categories">
+    <div class="section-head">
+      <h2>Browse by Category</h2>
+    </div>
+    <div class="blog-grid">
+      {CATEGORIES.map((c) => (
+        <article class="blog-card">
+          <h3><a href={`/category/${c.slug}/`}>{c.name}</a></h3>
+          <p>{c.description}</p>
+          <a class="more" href={`/category/${c.slug}/`}>View prompts →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>From the Blog</h2>
+      <a href="/blog/">All articles →</a>
+    </div>
+    <div class="blog-grid">
+      {BLOG_POSTS.slice(0, 3).map((post) => (
+        <article class="blog-card">
+          <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+          <p>{post.description}</p>
+          <a class="more" href={`/blog/${post.slug}/`}>Read guide →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="prose" style="padding-left:0;padding-right:0;">
+      <h2>How PromptWala Works</h2>
+      <p>
+        Every prompt on PromptWala is written and tested by our team, and each one comes with an
+        AI-generated sample image so you can see the style before you try it. Most prompts are made for
+        Gemini and Nano Banana photo editing: upload your clear photo, paste the prompt, and generate.
+        Midjourney and ChatGPT prompts work the same way in their own apps. All prompts are free for
+        personal use — read our <a href="/blog/how-to-use-ai-image-prompts-in-gemini/">step-by-step Gemini guide</a>
+        if you are new to AI photo editing.
+      </p>
+    </div>
+  </section>
 </BaseLayout>

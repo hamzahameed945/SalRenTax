@@ -49,7 +49,6 @@ function imageSize(src) {
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
-import keystatic from '@keystatic/astro';
 import react from '@astrojs/react';
 
 // Site URL — the single place the domain lives; canonicals, OG tags and
@@ -87,8 +86,7 @@ export default defineConfig({
     rehypePlugins: [rehypeLazyImages],
   },
 
-  // Hybrid output - allows the Keystatic admin panel and API routes
-  // to run server-side while every content page is prerendered static.
+  // Hybrid output - every content page is prerendered static.
   output: 'hybrid',
   adapter: cloudflare({
     mode: 'directory',
@@ -97,12 +95,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    keystatic(),
     sitemap({
-      filter: (page) =>
-        !page.includes('/search') &&
-        !page.includes('/keystatic') &&
-        !page.includes('404'),
+      filter: (page) => !page.includes('404'),
     }),
   ],
 });

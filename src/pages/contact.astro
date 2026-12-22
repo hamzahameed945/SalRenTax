@@ -1,25 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
 ---
 
-<BaseLayout title="Contact Little Makers" description="Questions about a craft, a supply swap, or a correction? Contact Little Makers — we read every message and fix mistakes openly and quickly." canonicalPath="/contact/">
-<section class="hero"><p><span class="eyebrow">Say hello</span></p><h1>Contact</h1>
-<p>Questions about a craft, a supply swap, or a correction? Send us a message below. We read every note &mdash; and we answer the ones we can help with most.</p></section>
-<section class="block">
-<h2>General Questions</h2>
-<p>For general questions about Little Makers, our crafts, or the topics we cover, please email <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a>.</p>
-<h2>Editorial / Content</h2>
-<p>Questions about a specific article, a craft topic, or content you would like to see can be sent to the same editorial contact. Please include the relevant article URL when applicable.</p>
-<h2>Corrections</h2>
-<p>If you notice an error in an article, email <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a> with the article URL and a description of the correction. This helps the editorial team review the issue.</p>
-<h2>Partnerships</h2>
-<p>For collaboration, advertising, or sponsorship enquiries, please email <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a> and include as much relevant detail as possible.</p>
-</section>
-<section class="block"><form id="contact-form">
-<label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required>
-<label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required>
-<label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea>
-<p><button class="btn" type="submit">Send message</button></p>
-<p class="note">The fastest way to reach us is email at <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a>. We read every message. See our <a href="/privacy-policy/">Privacy Policy</a> for how we handle information you share with us.</p>
-</form></section>
+<BaseLayout
+  title="Contact Us"
+  description="Contact PromptWala for questions, corrections, prompt requests or copyright concerns. Email us and we will reply as soon as possible."
+  path="/contact/"
+>
+  <article class="prose">
+    <h1>Contact Us</h1>
+    <p class="meta">We read every message and usually reply within 2–3 working days.</p>
+    <p>
+      The fastest way to reach the PromptWala team is by email:
+    </p>
+    <p style="font-size:1.15rem;">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+    <h2>What to write to us about</h2>
+    <ul>
+      <li><strong>Prompt requests</strong> — a style you want us to add to the gallery.</li>
+      <li><strong>Corrections</strong> — a prompt that does not work as described, or a broken page.</li>
+      <li><strong>Copyright concerns</strong> — see our <a href="/dmca/">DMCA page</a> for what to include.</li>
+      <li><strong>Privacy questions</strong> — see our <a href="/privacy-policy/">Privacy Policy</a> first; it explains what data we collect and how to opt out of personalised ads.</li>
+      <li><strong>Business enquiries</strong> — partnerships and advertising.</li>
+    </ul>
+    <h2>Before you write</h2>
+    <p>
+      If a prompt is not giving the result you expected, our
+      <a href="/blog/how-to-use-ai-image-prompts-in-gemini/">Gemini step-by-step guide</a> and
+      <a href="/blog/nano-banana-photo-edit-tips/">Nano Banana tips</a> solve most common problems —
+      usually the fix is a clearer, front-facing photo with good light.
+    </p>
+    <p>
+      PromptWala is operated by {SITE.operator}. This website does not offer phone support.
+    </p>
+  </article>
 </BaseLayout>

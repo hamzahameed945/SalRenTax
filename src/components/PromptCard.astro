@@ -1,0 +1,38 @@
+---
+import type { PromptItem } from '../data/prompts';
+import { categoryBySlug } from '../data/site';
+
+interface Props {
+  item: PromptItem;
+  eager?: boolean;
+}
+
+const { item, eager = false } = Astro.props;
+const category = categoryBySlug(item.category);
+const searchText = `${item.title} ${category.name} ${item.model} ${item.tags.join(' ')}`.toLowerCase();
+---
+
+<article class="card" data-search={searchText}>
+  <a class="card-img" href={`/prompts/${item.slug}/`} aria-label={item.title}>
+    <img
+      src={item.image}
+      alt={`${item.title} — AI generated sample image`}
+      width="800"
+      height="1000"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </a>
+  <div class="card-body">
+    <div class="badges">
+      <span class="badge">{category.name}</span>
+      <span class="badge model">{item.model}</span>
+    </div>
+    <h3><a href={`/prompts/${item.slug}/`}>{item.title}</a></h3>
+    <div class="card-actions">
+      <button class="btn btn-primary" type="button" data-copy-target={`prompt-${item.slug}`}>Copy Prompt</button>
+      <a class="btn" href={`/prompts/${item.slug}/`}>View</a>
+    </div>
+  </div>
+  <div id={`prompt-${item.slug}`} class="hidden" aria-hidden="true">{item.prompt}</div>
+</article>

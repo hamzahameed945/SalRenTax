@@ -1,18 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
 ---
 
-<BaseLayout title="About Little Makers" description="About Little Makers, easy kids crafts for busy moms with quick setups, supplies from the pantry or recycling bin, and screen free ideas for ages 2 to 8." canonicalPath="/about/">
-<section class="hero"><p><span class="eyebrow">Start here</span></p><h1>About Little Makers</h1>
-<p>Little Makers is an original kids crafts site founded by Hamza Hameed for busy moms and guardians. We make crafts <em>with</em> our children &mdash; not for them to do alone &mdash; and every idea here is built for real life: a 5-minute setup, supplies from the pantry or the recycling bin, and no craft-store trip needed.</p></section>
-<section class="block"><h2>Who this site is for</h2>
-<p>Parents and guardians of children aged 2 to 8. If you are a toddler mom who dreads cleanup, a preschool mom who needs a rainy-day plan, a homeschool mom teaching without worksheets, or a busy working mom who needs 30 minutes of quiet &mdash; you are exactly who we write for.</p>
-<h2>How our crafts work</h2><ul>
-<li><strong>5-minute setup.</strong> Most crafts take less than 20 minutes, start to finish.</li>
-<li><strong>Stuff you already have.</strong> Paper plates, cardboard boxes, toilet rolls, rice, paint, and stickers &mdash; not a special shopping list.</li>
-<li><strong>Screen-free.</strong> Hands-on play that keeps little hands busy and curious.</li>
-<li><strong>Safe, together.</strong> Crafts are made together with children, with adult supervision required. We flag small parts, scissors, hot glue, and taste-safe choices.</li></ul>
-<h2>Our 5 categories</h2><p><a href="/sensory-play/">Sensory Play &amp; Screen-Free</a>, <a href="/paper-recycled-crafts/">Paper &amp; Recycled Crafts</a>, <a href="/learning-crafts/">Learning Crafts</a>, <a href="/gifts-party-crafts/">Gifts, Keepsakes &amp; Party</a>, and <a href="/seasonal-crafts/">Seasonal &amp; Holiday Crafts</a>. Age and material are tags you can filter by &mdash; the categories are about what you need the craft <em>for</em>.</p>
-<p><a class="btn" href="/sensory-play/">Start with sensory play</a></p></section>
-<section class="block"><h2>Meet the Founder</h2><p><img src="/images/hamza-hameed.webp" alt="Hamza Hameed, founder of Little Makers" style="max-width:260px;width:100%;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)"></p><p><strong>Hamza Hameed</strong> is the founder of Little Makers and a frontend developer from Karachi, Pakistan. He works with React and Next.js, currently as a frontend developer intern at Neural Hub, where he builds interfaces for a healthcare patient portal. He runs Little Makers with one rule: every craft has to work in a real home &mdash; a 5-minute setup, supplies from the pantry or the recycling bin, and a child who stays happily busy without a screen.</p><p>Every guide on this site is written for Little Makers in our own words, with our own images, clear supplies, setup steps and safety notes. When we share a craft on Pinterest, the pin links directly to the matching guide on this site, with an accurate title and description and no redirects. Questions, corrections, or a craft your kids loved? Email <a href="mailto:dean23fg98@gmail.com">dean23fg98@gmail.com</a> or <a href="/contact/">get in touch</a>.</p></section>
+<BaseLayout
+  title="About Us"
+  description="PromptWala is a free gallery of viral AI image prompts for Gemini, Nano Banana, Midjourney and ChatGPT, run by Hamza Hameed. Learn who we are and how our prompts are made."
+  path="/about/"
+>
+  <article class="prose">
+    <h1>About PromptWala</h1>
+    <p class="meta">Last updated: 22 December 2026</p>
+    <p>
+      PromptWala is a free gallery of AI image prompts. We collect the styles people actually search for —
+      royal saree portraits, couple shoots, cinematic frames, anime avatars, DP pictures and festival looks —
+      and turn each one into a ready-to-copy prompt with an AI-generated sample image, so you can see the
+      result style before you try it yourself.
+    </p>
+    <h2>Who runs PromptWala</h2>
+    <p>
+      PromptWala is founded and operated by <strong>{SITE.operator}</strong>. We started this site because
+      viral AI photo prompts are usually scattered across social media posts with no sample image, no
+      instructions and no way to find them again. PromptWala puts them in one organised, searchable place —
+      free, with no sign-up.
+    </p>
+    <h2>How our prompts are made</h2>
+    <p>
+      Every prompt on this site is written by our team in our own words, based on popular photo styles. We
+      do not copy prompt text from other websites. Each prompt is paired with a sample image generated with
+      AI tools to demonstrate the style, and each prompt page explains which AI model it works best with —
+      Gemini, Nano Banana, Midjourney or ChatGPT — and the exact steps to use it. Read our
+      <a href="/editorial-policy/">Editorial Policy</a> for how we create and review content.
+    </p>
+    <h2>What you can do here</h2>
+    <ul>
+      <li>Browse prompts by category — portrait, couple, saree &amp; traditional, cinematic, anime, DP, festival &amp; wedding, kids &amp; family, 3D style and attitude.</li>
+      <li>Copy any prompt in one click and use it with your own photo in Gemini or Nano Banana.</li>
+      <li>Learn prompt writing from our <a href="/blog/">blog guides</a>.</li>
+    </ul>
+    <h2>Contact</h2>
+    <p>
+      Questions, corrections or prompt requests? Email us at
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or visit our <a href="/contact/">Contact page</a>.
+    </p>
+  </article>
 </BaseLayout>
