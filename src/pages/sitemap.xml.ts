@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { CATEGORIES } from '../data/site';
+import { CATEGORIES, MODELS } from '../data/site';
 import { PROMPTS } from '../data/prompts';
 import { BLOG_POSTS } from '../data/blog';
 
@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
   const urls: { loc: string; lastmod?: string }[] = [
     { loc: '/', lastmod: TODAY },
     ...CATEGORIES.map((c) => ({ loc: `/category/${c.slug}/`, lastmod: TODAY })),
+    ...MODELS.map((m) => ({ loc: `/tool/${m.slug}/`, lastmod: TODAY })),
     ...PROMPTS.map((p) => ({ loc: `/prompts/${p.slug}/`, lastmod: p.date })),
     { loc: '/blog/', lastmod: TODAY },
     ...BLOG_POSTS.map((p) => ({ loc: `/blog/${p.slug}/`, lastmod: p.date })),

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, CATEGORIES } from '../data/site';
+import { SITE, CATEGORIES, MODELS } from '../data/site';
 
 interface Props {
   title: string;
@@ -122,6 +122,9 @@ const schemas = [orgSchema, websiteSchema, ...(schema ? (Array.isArray(schema) ?
                 <li><a href={`/category/${c.slug}/`}>{c.name}</a></li>
               ))}
               <li><a href="/blog/">Blog</a></li>
+              {MODELS.map((m) => (
+                <li><a href={`/tool/${m.slug}/`}>{m.name} Prompts</a></li>
+              ))}
             </ul>
           </div>
           <div>

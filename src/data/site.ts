@@ -80,3 +80,36 @@ export const CATEGORIES: Category[] = [
 export function categoryBySlug(slug: string): Category {
   return CATEGORIES.find((c) => c.slug === slug) ?? CATEGORIES[0];
 }
+
+export interface ToolModel {
+  slug: string;
+  name: string;
+  description: string;
+}
+
+export const MODELS: ToolModel[] = [
+  {
+    slug: 'gemini',
+    name: 'Gemini',
+    description:
+      'Free AI photo prompts made for Google Gemini — upload your photo, paste the prompt, and get viral portrait, couple and saree edits in seconds. Every prompt includes a sample image and one-click copy.',
+  },
+  {
+    slug: 'nano-banana',
+    name: 'Nano Banana',
+    description:
+      'Copy-paste Nano Banana prompts for Gemini image editing — keep your face, change the outfit, background and mood. Tested prompt wording with sample results for every style.',
+  },
+  {
+    slug: 'midjourney',
+    name: 'Midjourney',
+    description:
+      'Detailed Midjourney prompts with aspect-ratio parameters — cinematic portraits, anime art and 3D renders. Copy the full prompt including --ar settings and generate instantly.',
+  },
+  {
+    slug: 'chatgpt',
+    name: 'ChatGPT',
+    description:
+      'AI image prompts written for ChatGPT image generation — clear, detailed instructions for portraits, family photos and festival scenes, each with a sample image.',
+  },
+];
