@@ -1,0 +1,64 @@
+// Unique guide copy for category and tool listing pages (added 26 Dec 2026).
+// Each entry is two paragraphs, 120-180 words total, written for this site.
+
+export const CATEGORY_GUIDES: Record<string, string[]> = {
+  portrait: [
+    'Portrait prompts are the backbone of PromptWala because a single good headshot works everywhere: WhatsApp DP, Instagram profile, LinkedIn, or a festive post for family. Every prompt in this category starts with a strict face-preservation instruction, so Gemini, Nano Banana, Midjourney and ChatGPT keep your real features, skin tone and hairstyle while changing only the outfit, background and lighting. That is the difference between a fun filter and a photo that still looks like you.',
+    'For the best result, upload a clear front-facing photo taken in daylight, with no sunglasses and no heavy filter. Studio and golden-hour styles suit professional use, while rainy-window, bookshop and campfire scenes are made for aesthetic posts and status updates. If the first result changes your face, regenerate once and keep the face instruction at the very start of the prompt. Download in vertical size for the sharpest profile crop.',
+  ],
+  couple: [
+    'Couple prompts turn two ordinary selfies into a proper photoshoot: a rainy street under one umbrella, a boat on a mountain lake, cooking together at home, or a snowy park in matching winter outfits. Each prompt asks the AI to preserve both faces exactly, because a romantic scene is worthless if the people in it stop looking like you. Outfits are kept modest and coordinated, and the lighting is described in detail so skin tones stay natural instead of plastic.',
+    'Upload one clear photo of each person, ideally both facing the camera with similar lighting. Travel and outdoor scenes work best for anniversary posts and wedding-season sharing, while the kitchen and cafe styles feel warm and personal for everyday stories. If hands or arms look merged, regenerate and choose the version with the most natural pose. Vertical downloads crop cleanly for WhatsApp status and Instagram.',
+  ],
+  'saree-traditional': [
+    'Saree and traditional prompts are built for the looks desi users actually search for: royal red bridal silk, pastel chiffon in a garden, emerald lehenga, ivory saree on temple steps, and black-and-gold evening drapes with diya lamps. Every prompt describes the fabric honestly — woven texture, embroidery placement, modest full coverage — so the result reads like a real garment rather than a shiny costume. Face preservation is written into the first line of each prompt.',
+    'These prompts suit Eid, Diwali, mehndi, wedding-guest and festive family posts. A plain background in your uploaded photo helps the AI drape the saree cleanly, and a standing pose gives the pleats room to fall naturally. Choose deep jewel tones for evening events and pastels or ivory for daytime functions. If the border or blouse looks wrong, regenerate once; small fabric details improve a lot on the second try.',
+  ],
+  cinematic: [
+    'Cinematic prompts borrow the language of film: a foggy forest road, a retro diner at night, a theatre stage under one spotlight, storm waves against a cliff, or a vintage airport runway at dusk. Instead of a plain background swap, each prompt specifies light direction, atmosphere, colour grading and lens feel, which is why the results look like stills from a movie rather than edited selfies. Your face and identity stay unchanged in every version.',
+    'This category is made for posters, profile banners, story covers and anyone who wants a dramatic DP. Moody scenes work best with a serious or thoughtful expression in your uploaded photo, while the diner and runway styles suit a confident smile. Midjourney versions include aspect-ratio parameters for a true film frame. Download the largest size offered, because cinematic detail and film grain survive compression better at full resolution.',
+  ],
+  'anime-cartoon': [
+    'Anime and cartoon prompts redraw your photo as illustration: a rainy Tokyo street with an umbrella, a samurai at sunset, a witch-hat reader in a cosy library, a cyberpunk neon alley, or a magical star-wand scene under a pastel sky. The prompts protect what makes you recognisable — hairstyle, face shape, expression — while switching the rendering to clean line art, cel shading and soft anime colour. No franchise characters or copied art styles are used.',
+    'These are the most shared prompts on PromptWala for profile pictures, gaming avatars and WhatsApp DPs. A photo with a clear hairstyle and visible eyes converts best. Cute chibi and watercolour styles suit friendly profiles, while samurai and cyberpunk scenes give a bold attitude look. If the result looks too generic, regenerate and mention your hair colour and outfit colour again at the start of the prompt.',
+  ],
+  'dp-profile': [
+    'DP and profile picture prompts are designed for one job: a small circular crop that still looks sharp and stylish on WhatsApp, Instagram and Facebook. Neon ring-light, window-blind shadows, floral frames, sunset silhouettes and mirror-selfie styles are all composed with the face centred and the background simple, so nothing important gets cut off by the circle. Each prompt keeps your real face and only upgrades light, background and mood.',
+    'Upload a close, well-lit selfie and generate in vertical size, then crop from the centre. Clean gradient and business styles suit professional accounts, golden-ring and neon styles suit attitude DPs, and nature or floral frames suit soft aesthetic profiles. Avoid busy group photos; one face converts far better. If the result is slightly soft, download the largest version — profile apps compress small images aggressively.',
+  ],
+  'festival-wedding': [
+    'Festival and wedding prompts cover the calendar desi families actually celebrate: bridal red lehenga, mehndi yellow, Eid white kurta, Diwali lamps, Christmas tree portraits, New Year fireworks, Holi colours, haldi ceremony outfits and Rakhi sibling photos. Every prompt pairs the right outfit and decor with warm celebration lighting, and keeps faces exactly as uploaded so relatives still recognise everyone in the frame.',
+    'These prompts peak before each festival, when a fresh DP or status photo matters most. For bridal and haldi looks, a standing full-length photo gives the outfit room to render properly. For Holi and fireworks scenes, a smiling close-up works best because colour and light do the storytelling. Generate a day early and keep two or three versions; the sharpest one usually comes from the second or third try.',
+  ],
+  'kids-family': [
+    'Kids and family prompts are wholesome by design: a treehouse reading corner, toddler rain boots in a puddle, siblings baking together, a little doctor costume, a family sandcastle, superhero capes and grandparents in the garden. Prompts describe natural expressions, safe playful scenes and soft daylight, and they preserve each child and parent exactly as in the uploaded photo. Nothing scary, nothing over-styled — just warm family pictures.',
+    'Parents use these for birthday posts, school projects, family WhatsApp groups and printed frames. Upload clear photos where faces are not covered by hats or hands. Birthday and costume styles suit celebration posts, while picnic, garden and beach scenes make gentle everyday updates. Always check hands and fingers in the result and regenerate if anything looks merged; small details matter most in family photos.',
+  ],
+  '3d-pixar': [
+    '3D animated-style prompts convert a photo into a cute movie character: big expressive eyes, soft rounded features, subsurface skin glow and studio lighting, rendered like a modern animated film. Alongside personal characters, this category includes a knitting grandma, an astronaut cat, a cheerful chef, an underwater mermaid and a superhero kid, so there is a character for every profile mood. Recognisable hairstyle and features are preserved in animated form.',
+    'These prompts are favourites for kids profiles, gaming avatars, stickers and fun family posts. A front-facing photo with a clear hairstyle gives the character the strongest resemblance. Couple and family versions need one clear photo per person. If the character looks too generic, regenerate and repeat hair colour, outfit colour and one personal detail, like glasses, at the start of the prompt.',
+  ],
+  'attitude-boys': [
+    'Attitude and boys prompts are built around bold, confident looks: black suit, leather jacket street style, sports car, desert jeep, vintage motorcycle garage, pilot sunglasses at the airport, gym fitness and a royal throne. Each prompt specifies outfit fabric, stance, light direction and background depth so the result feels like a styled shoot rather than a pasted background. Your face, hairstyle and skin tone stay exactly as uploaded.',
+    'These are made for WhatsApp and Instagram DPs, status photos and profile banners. A confident expression and upright posture in your uploaded photo carry the whole look, so avoid slouched or blurry selfies. Dark outfits with neon or sunset light give the strongest attitude effect, while suit and watch close-ups read premium and clean. Download vertical and crop tight on the face for maximum impact in a small DP circle.',
+  ],
+};
+
+export const MODEL_GUIDES: Record<string, string[]> = {
+  gemini: [
+    'Gemini is the easiest starting point on PromptWala because it is free, works in the browser and app, and edits your uploaded photo directly. Paste a prompt, attach a clear selfie, and Gemini rebuilds the outfit, background and lighting while following the face-preservation instruction at the start of every PromptWala prompt. It handles desi outfits, saree drapes, couple scenes and festival decor particularly well, which is why most prompts here are written and tested for Gemini first.',
+    'For best results, upload a sharp daylight photo, keep the full prompt unchanged, and ask for a vertical image. If the face shifts, regenerate once rather than editing the wording. Gemini is ideal for daily DP changes, festival posts and quick couple or family edits when you want a result in under a minute with no cost and no design skills.',
+  ],
+  'nano-banana': [
+    'Nano Banana is Google Gemini image editing model, loved for one thing: it changes everything around you while keeping your face recognisably yours. PromptWala Nano Banana prompts lean into that strength with detailed outfit, background and lighting instructions, from soft studio portraits to rainy couple scenes and haldi saree looks. Because the model follows long instructions well, these prompts are written in full sentences rather than keyword lists.',
+    'Upload one clear photo, paste the complete prompt, and generate in vertical size. If the background feels busy or the outfit colour drifts, a single regeneration usually fixes it. Nano Banana suits anyone who wants photorealistic results for profile pictures, wedding-season posts and traditional outfits without learning complex settings or paying for a photoshoot.',
+  ],
+  midjourney: [
+    'Midjourney prompts on PromptWala are written for people who want the most artistic result: cinematic film stills, anime scenes, 3D characters and dramatic portraits with painterly light. Each prompt includes aspect-ratio parameters such as --ar 4:5 so the frame is composed vertically from the start, and the anime prompt adds the niji style flag for cleaner illustration. Copy the prompt exactly, including the parameters at the end, for the intended composition.',
+    'Midjourney does not edit your selfie the way Gemini does, so these prompts describe the full scene, subject, outfit and mood in detail. They suit posters, banners, story covers and anyone building a stylish profile theme. Generate a grid, upscale the sharpest version, and keep the parameters unchanged if you rerun a prompt you like.',
+  ],
+  chatgpt: [
+    'ChatGPT image prompts on PromptWala are written as clear, complete instructions because ChatGPT follows detailed natural language better than keyword strings. Each prompt explains the subject, outfit, scene, lighting and mood in order, covering classic black-and-white portraits, picnic couples, anarkali looks, library scenes, family portraits and attitude shots. Attach your photo and the model keeps your features while rebuilding everything around you.',
+    'ChatGPT is a strong choice when you want to iterate in conversation: generate once, then ask for a warmer light, a different background, or a closer crop in plain words. Upload a clear front-facing photo for the best resemblance, and download the largest version for profile use. These prompts suit beginners who prefer chatting over settings and want polished results without any technical setup at all.',
+  ],
+};

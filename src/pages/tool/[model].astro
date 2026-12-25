@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromptCard from '../../components/PromptCard.astro';
 import { SITE, CATEGORIES, MODELS, type ToolModel } from '../../data/site';
 import { PROMPTS } from '../../data/prompts';
+import { MODEL_GUIDES } from '../../data/guides';
 
 export function getStaticPaths() {
   return MODELS.map((model) => ({ params: { model: model.slug }, props: { model } }));
@@ -53,6 +54,11 @@ const schema = {
       <div class="grid">
         {items.map((p) => <PromptCard item={p} />)}
       </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Using {model.name} Prompts</h2></div>
+      {(MODEL_GUIDES[model.slug] ?? []).map((para) => <p class="lead">{para}</p>)}
     </section>
 
     <section>

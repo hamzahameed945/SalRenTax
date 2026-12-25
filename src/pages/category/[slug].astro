@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromptCard from '../../components/PromptCard.astro';
 import { SITE, CATEGORIES, type Category } from '../../data/site';
 import { PROMPTS } from '../../data/prompts';
+import { CATEGORY_GUIDES } from '../../data/guides';
 
 export function getStaticPaths() {
   return CATEGORIES.map((category) => ({ params: { slug: category.slug }, props: { category } }));
@@ -53,6 +54,11 @@ const schema = {
         {items.map((item, i) => <PromptCard item={item} eager={i < 4} />)}
       </div>
       <p class="no-results hidden" id="noResults">No prompts match your search in this category.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>About {category.name}</h2></div>
+      {(CATEGORY_GUIDES[category.slug] ?? []).map((para) => <p class="lead">{para}</p>)}
     </section>
   </div>
 </BaseLayout>
