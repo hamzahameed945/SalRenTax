@@ -1,0 +1,125 @@
+---
+import { promptAnatomy, MODEL_SETTINGS, CUSTOMIZER } from '../data/promptLab';
+import type { PromptItem } from '../data/prompts';
+
+interface Props { item: PromptItem }
+const { item } = Astro.props;
+const anatomy = promptAnatomy(item.prompt);
+const settings = MODEL_SETTINGS[item.model];
+---
+
+<section class="section lab" aria-label="Prompt Lab">
+  <div class="section-head">
+    <h2>Prompt Lab — Customise Before You Copy</h2>
+  </div>
+  <p class="lead">
+    Other prompt sites give you one fixed text. PromptWala lets you tune this prompt first:
+    pick an outfit colour, background, lighting, finish and photo size, and the copy-ready
+    prompt below updates instantly. Your face-lock instruction always stays untouched.
+  </p>
+
+  <div class="lab-grid" id="labControls">
+    {CUSTOMIZER.map((group) => (
+      <label class="lab-field">
+        <span>{group.label}</span>
+        <select data-lab-group={group.id}>
+          {group.options.map((opt) => (
+            <option value={opt.instruction}>{opt.value}</option>
+          ))}
+        </select>
+      </label>
+    ))}
+  </div>
+
+  <div class="prompt-box">
+    <p class="prompt-text" id="customPrompt">{item.prompt}</p>
+    <div class="lab-actions">
+      <button class="btn btn-primary" type="button" data-copy-target="customPrompt">Copy Customised Prompt</button>
+      <button class="btn" type="button" id="labReset">Reset</button>
+    </div>
+  </div>
+  <p class="lead" style="font-size:0.92rem;" id="labStatus">
+    Showing the original prompt. Change any option above to build your own version.
+  </p>
+
+  <h2>Prompt Anatomy — Why This Prompt Works</h2>
+  <p class="lead">
+    Every PromptWala prompt is built from the same six building blocks. Learn them once and
+    you can write your own prompts for any photo, outfit or scene.
+  </p>
+  <div class="anatomy">
+    {anatomy.map((part) => (
+      <article class="anatomy-part">
+        <h3>{part.label}</h3>
+        <p class="anatomy-why">{part.why}</p>
+        <p class="anatomy-text">{part.text}</p>
+      </article>
+    ))}
+  </div>
+
+  {settings && (
+    <>
+      <h2>{item.model} Settings &amp; Fixes</h2>
+      <div class="anatomy">
+        <article class="anatomy-part">
+          <h3>Best size</h3>
+          <p class="anatomy-why">{settings.aspect}</p>
+        </article>
+        <article class="anatomy-part">
+          <h3>Input photo</h3>
+          <p class="anatomy-why">{settings.inputPhoto}</p>
+        </article>
+      </div>
+      <table class="fix-table">
+        <thead>
+          <tr><th>If this happens</th><th>Do this</th></tr>
+        </thead>
+        <tbody>
+          {settings.fixes.map((f) => (
+            <tr><td>{f.problem}</td><td>{f.fix}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+</section>
+
+<script define:vars={{ basePrompt: item.prompt }}>
+  (function () {
+    var controls = document.getElementById('labControls');
+    var output = document.getElementById('customPrompt');
+    var status = document.getElementById('labStatus');
+    var reset = document.getElementById('labReset');
+    if (!controls || !output) return;
+    var selects = controls.querySelectorAll('select[data-lab-group]');
+
+    function rebuild() {
+      var extras = [];
+      var changed = 0;
+      selects.forEach(function (sel, i) {
+        var val = sel.value;
+        if (!val) return;
+        extras.push(val);
+        if (i < selects.length - 1 && sel.selectedIndex > 0) changed++;
+        if (i === selects.length - 1 && sel.selectedIndex > 0) changed++;
+      });
+      output.textContent = extras.length
+        ? basePrompt + ' Customise this result: ' + extras.join(' ')
+        : basePrompt;
+      if (status) {
+        status.textContent = changed
+          ? 'Your customised prompt is ready — ' + changed + ' change' + (changed > 1 ? 's' : '') + ' applied. Copy it and paste with your photo.'
+          : 'Showing the original prompt. Change any option above to build your own version.';
+      }
+    }
+
+    selects.forEach(function (sel) { sel.addEventListener('change', rebuild); });
+    if (reset) {
+      reset.addEventListener('click', function () {
+        selects.forEach(function (sel) { sel.selectedIndex = 0; });
+        rebuild();
+      });
+    }
+    rebuild();
+  })();
+</script>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromptCard from '../../components/PromptCard.astro';
+import PromptLab from '../../components/PromptLab.astro';
 import { SITE, categoryBySlug } from '../../data/site';
 import { PROMPTS, type PromptItem } from '../../data/prompts';
 
@@ -83,6 +84,8 @@ const schema = [
         </div>
       </div>
     </article>
+
+    <PromptLab item={item} />
 
     <section class="section">
       <div class="section-head">

@@ -180,3 +180,23 @@ h1, h2, h3, .logo { font-family: "Space Grotesk", "Inter", sans-serif; }
 .card:hover .card-img img { transform: scale(1.04); }
 .prompt-box { border-left: 3px solid var(--accent); }
 .prompt-box .prompt-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; line-height: 1.7; }
+
+/* Prompt Lab */
+.lab h2 { margin: 34px 0 10px; font-size: 1.35rem; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+.lab-field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 0.9rem; }
+.lab-field select {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font: inherit; font-weight: 500;
+}
+.lab-actions { display: flex; gap: 8px; }
+.anatomy { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
+.anatomy-part { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.anatomy-part h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent-2); }
+.anatomy-why { color: var(--muted); margin: 0 0 10px; font-size: 0.95rem; }
+.anatomy-text { margin: 0; font-size: 0.92rem; line-height: 1.65; color: #d6d6e2; }
+.fix-table { width: 100%; border-collapse: collapse; margin: 14px 0 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.fix-table th, .fix-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.95rem; }
+.fix-table th { color: var(--accent-2); }
+.fix-table td { color: #d6d6e2; }
+.fix-table tr:last-child td { border-bottom: none; }
